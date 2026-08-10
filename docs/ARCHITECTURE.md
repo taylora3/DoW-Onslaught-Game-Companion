@@ -2,16 +2,16 @@
 
 ## Current decision
 
-Keep the application **small and local-first** while retaining React because the working runner already depends on it.
+Keep the application **small and local-first** while using the Vite + React + TypeScript workspace as the single implementation path.
 
-The source is split only enough to make VS Code/GitHub iteration sane. The shipping product remains one static HTML file.
+The shipping product remains one static HTML file.
 
 ```text
-source files
+web source files
    ↓
-scripts/build.py
+npm run build:web
    ↓
-dist/onslaught-runner-v1.html
+dist-vite/index.html
    ↓
 phone / tablet / Azure Static Web Apps
 ```
@@ -20,17 +20,9 @@ phone / tablet / Azure Static Web Apps
 
 That is a valid future direction, but converting the current V1 would be a rewrite. It creates regression risk without improving the tabletop experience.
 
-## Why not Vite now?
+## Why this shape
 
-Vite/JSX would make component-level editing and testing easier, but it adds Node/npm and a generated build pipeline to a personal/friends-scale app. The present structure captures most of the maintainability benefit without that overhead.
-
-Reconsider Vite when one or more is true:
-- `src/app.js` becomes difficult for agents/humans to navigate;
-- expansion content needs substantial component reuse;
-- automated rule tests need importable game functions;
-- multiple people are making code changes regularly.
-
-If that happens, preserve the user-facing contract: the deployable release should still be a static/local-first app, preferably still exportable as one HTML file.
+The Vite/TypeScript path is now the maintained codebase because it supports safer refactoring, typed engine logic, and automated tests while still producing a static local-first artifact.
 
 ## Persistence
 

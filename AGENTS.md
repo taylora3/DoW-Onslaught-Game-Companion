@@ -14,7 +14,7 @@ The current release is **V1: Codified Rules**.
 2. **Less is more.** Prefer the smallest change that solves the requested problem.
 3. **Do not invent rules.** Never infer a cool-sounding ability, stat, timing rule or interaction.
 4. **Keep Standard Onslaught stable.** New ideas belong outside the core rules unless explicitly requested as a rules correction.
-5. **Keep the release artifact self-contained.** `dist/onslaught-runner-v1.html` must run as one HTML file with no network dependency.
+5. **Keep the release artifact self-contained.** `dist-vite/index.html` must run as one HTML file with no network dependency.
 6. **The physical tabletop remains authoritative for position.** Do not add pathfinding, line-of-sight calculation or virtual movement unless explicitly requested.
 
 ## Sources of truth, in order
@@ -84,23 +84,24 @@ The humans manage:
 
 ## Technical approach
 
-V1 intentionally has **no npm/build-tool dependency**.
+V1 now uses a single maintained workspace under `web/`.
 
 Editable source:
-- `src/app.js` — application/game logic and rendered UI.
-- `src/head.html` — document shell and compiled styling.
-- `vendor/` — embedded React 18 runtime used by the existing app.
+- `web/src/App.tsx` — application/game flow and rendered UI.
+- `web/src/engine/` — extracted gameplay/flow helpers.
+- `web/src/domain/` — codified rules data and state contracts.
 
 Build:
 ```bash
-python scripts/build.py
-python scripts/verify.py
+npm run build:web
+npm run test
+npm run typecheck
 ```
 
 Release:
-- `dist/onslaught-runner-v1.html`
+- `dist-vite/index.html`
 
-The React runtime is embedded so the output remains one offline HTML file. Do **not** migrate to Vite/Next/TypeScript merely for architectural neatness. A migration is justified only when editing this source becomes materially harder than the migration itself.
+The release artifact remains a single-file static build with no network dependency.
 
 ## Change procedure
 
@@ -108,10 +109,10 @@ For each change:
 
 1. Read the relevant rule/card source first.
 2. Identify the **smallest existing screen/step** where the information belongs.
-3. Modify `src/app.js` (and styling only if needed).
-4. Run `python scripts/build.py`.
-5. Run `python scripts/verify.py`.
-6. Open `dist/onslaught-runner-v1.html` on a narrow/mobile viewport and desktop.
+3. Modify `web/src/` (and styling only if needed).
+4. Run `npm run build:web`.
+5. Run `npm run test` and `npm run typecheck` when logic/types changed.
+6. Open `dist-vite/index.html` on a narrow/mobile viewport and desktop.
 7. Check Standard mode before touching Horde-specific behavior, and vice versa.
 8. Update `CHANGELOG.md`.
 

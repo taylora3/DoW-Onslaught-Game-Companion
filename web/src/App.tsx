@@ -250,7 +250,7 @@ function createGameFromSetup(setup: SetupState): RunnerState {
 export function App() {
   const [setup, setSetup] = useState<SetupState>(DEFAULT_SETUP);
   const [game, setGame] = useState<RunnerState | null>(null);
-  const [log, setLog] = useState<string[]>([]);
+  const [, setLog] = useState<string[]>([]);
   const hordeBest = Number(localStorage.getItem("onslaught-horde-best") || 0);
   const activeWarband = game?.warband ?? setup.warband;
 

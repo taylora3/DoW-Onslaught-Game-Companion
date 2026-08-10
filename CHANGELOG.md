@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 — 2026-08-10
+
+- Removed the legacy single-file runner path (`src/`, `vendor/`, `scripts/build.py`, `scripts/verify.py`, and `dist/onslaught-runner-v1.html`) after parity with the web app.
+- Declared `web/` as the sole maintained code path and `dist-vite/index.html` as the canonical release artifact.
+- Updated test defaults and project docs to target the Vite artifact path.
 
 - Moved setup-screen mission start (`++ COMMENCE ASSAULT ++` / `++ COMMENCE HORDE ++`) into a sticky bottom footer in the `web/` app to match the guided in-mission next-button pattern.
 - Expanded setup Difficulty card copy to spell out heal, twists, and surges instead of abbreviated shorthand.

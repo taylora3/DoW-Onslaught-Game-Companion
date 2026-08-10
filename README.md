@@ -1,61 +1,45 @@
-# Onslaught Runner — V1 Codified Rules
+# Onslaught Runner
 
-A local-first digital companion for the physical **Dawn of War: Onslaught** board game.
+Onslaught Runner is a table companion for the physical Dawn of War: Onslaught board game.
 
-## V1 goal
+You still play on the real board with real models and D6 dice. The app replaces the rulebook/card bookkeeping so turns are easier to run.
 
-Play a complete game using only:
+## What the app does
 
-**board + models + D6 dice + this app**
+- Guides setup and turn flow step by step.
+- Handles threat/sector draws and spawn instructions.
+- Tracks Hero state, enemy counts, Boss state, and objectives.
+- Shows Action card choices and relevant stat/reference text when needed.
+- Tracks Relics, recovery choices, and use windows.
+- Handles standard scoring, service record, and Horde high score persistence.
 
-The app is intentionally not a videogame. It guides the physical game, manages cards/decks/bookkeeping, and exposes the information needed at the relevant point in play.
+## What the app does not do
 
-## Run it
+- It does not move models for you.
+- It does not roll dice for you.
+- It does not decide line of sight, adjacency, target choice, or knockback destinations.
+
+Those remain tabletop decisions.
+
+## Quick start (play)
 
 Open:
 
-`dist/onslaught-runner-v1.html`
+dist-vite/index.html
 
-It is a single self-contained file. React, ReactDOM, styling, game data and app logic are embedded; no internet connection is required.
+That file is self-contained and offline-friendly.
 
-## Edit it (legacy runtime)
+## Editing path
 
-The current playable runtime source remains:
+The app is now maintained in one code path: Vite + React + TypeScript.
 
-```text
-src/app.js                  application + rules implementation
-src/head.html               HTML shell + styling
-vendor/                     embedded React runtime
-data/onslaught-cards-import.json
-docs/onslaught-rules-reference.md
-scripts/build.py
-scripts/verify.py
-dist/onslaught-runner-v1.html
-```
+Main files:
 
-After editing:
+- web/src/
+- web/src/engine/
+- web/src/domain/
 
-```bash
-python scripts/build.py
-python scripts/verify.py
-```
-
-Then open the built HTML in a browser.
-
-## Edit it (Vite + TypeScript migration)
-
-A parallel migration workspace now exists for readability and modular refactoring:
-
-```text
-web/                        Vite app root
-web/src/                    React + TypeScript source
-web/src/engine/             Extracted rules modules (starting point)
-tests/characterization/     Legacy behavior characterization tests
-vite.config.ts              Vite config with single-file build plugin
-package.json                Node scripts for dev/build/test/typecheck
-```
-
-Install and run:
+Typical commands:
 
 ```bash
 npm install
@@ -65,33 +49,26 @@ npm run typecheck
 npm run build:web
 ```
 
-Current migration output is written to `dist-vite/`.
+Output:
 
-## Why keep React?
+- dist-vite/
 
-The current runner already uses React effectively for its step-based UI and state. Removing React now would mean rewriting a working V1 for little user benefit.
+## Rules source of truth
 
-The app still targets a single-file release artifact for offline play. During migration we now use Vite and TypeScript for readability and testability while preserving the existing Python-built release path until parity is complete.
+When rules and implementation disagree, trust these in order:
 
-## Rules authority
+1. docs/onslaught-rules-reference.md
+2. data/onslaught-cards-import.json
+3. existing runtime behavior (for UI/flow details only)
 
-See `AGENTS.md`.
+## Scope for changes
 
-In short:
+This project is the V1 codified baseline.
 
-1. `docs/onslaught-rules-reference.md`
-2. `data/onslaught-cards-import.json`
-3. existing app behavior only for UX/implementation
+Keep these categories separate:
 
-Agents must not invent missing rules.
+- Rules corrections
+- UX improvements
+- Optional expansion/homebrew content
 
-## Versioning
-
-This package establishes **V1 / codified base game**.
-
-Future work should distinguish:
-- core rules corrections;
-- UX improvements;
-- optional expansions/homebrew.
-
-Do not quietly modify the core rules to support an expansion.
+Do not fold expansion behavior into core rules unless explicitly requested.

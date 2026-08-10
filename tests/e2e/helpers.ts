@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
-export const APP_PATH = process.env.E2E_APP_PATH ?? "/dist/onslaught-runner-v1.html";
+export const APP_PATH = process.env.E2E_APP_PATH ?? "/dist-vite/index.html";
 
 export async function gotoApp(page: Page): Promise<void> {
   await page.goto(APP_PATH);
