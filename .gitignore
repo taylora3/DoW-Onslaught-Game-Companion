@@ -9,3 +9,10 @@ __pycache__/
 
 # Temporary builds
 dist/*.tmp
+
+# Node / Vite
+node_modules/
+dist-vite/
+web/node_modules/
+playwright-report/
+test-results/

@@ -1,0 +1,1202 @@
+:root {
+  --grn: #8dff6a;
+  --grn-mid: #5fbf47;
+  --grn-dim: #2f6b28;
+  --grn-deep: #16331240;
+  --amb: #ffc04d;
+  --red: #ff5f4a;
+  --bg: #050b04;
+  --panel: #0a1a08;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--grn);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  overflow-x: hidden;
+}
+
+/* Keep scrolling functional but hide scrollbar chrome for terminal look parity. */
+html,
+body,
+.crt,
+.overlayCard,
+.stepStrip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.crt::-webkit-scrollbar,
+.overlayCard::-webkit-scrollbar,
+.stepStrip::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.crt {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #0d2109 0%, #050b04 70%);
+  color: var(--grn);
+  position: relative;
+  padding-bottom: 96px;
+}
+
+.crt::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.24) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+.crt::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 51;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+.setupShell {
+  max-width: 960px;
+  padding-top: 28px;
+}
+
+.missionShell {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mainCol,
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel {
+  border: 1px solid var(--grn-dim);
+  background: linear-gradient(180deg, rgba(20, 50, 16, 0.55), rgba(6, 16, 5, 0.55));
+  position: relative;
+}
+
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--grn-mid);
+}
+
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.cardBlock {
+  padding: 12px;
+}
+
+.lbl {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--grn-mid);
+  margin: 0;
+}
+
+.titleGlow {
+  margin: 6px 0;
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 4px rgba(141, 255, 106, 0.55), 0 0 12px rgba(141, 255, 106, 0.2);
+}
+
+.titleBlock {
+  margin-bottom: 12px;
+}
+
+.smallText {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.dim {
+  color: var(--grn-mid);
+}
+
+.ambText {
+  color: var(--amb);
+}
+
+.warnText {
+  color: var(--red);
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.strong {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.btn,
+.btnKey,
+.opt,
+select {
+  border: 1px solid var(--grn-dim);
+  color: var(--grn);
+  background: rgba(20, 50, 16, 0.35);
+  font-family: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 8px 10px;
+}
+
+select {
+  width: 100%;
+}
+
+.btn:hover:not(:disabled),
+.opt:hover:not(:disabled),
+.btnKey:hover:not(:disabled) {
+  border-color: var(--grn);
+  background: rgba(40, 90, 30, 0.5);
+}
+
+.opt.active:hover:not(:disabled),
+.btnKey:hover:not(:disabled) {
+  background: var(--grn);
+  color: #04120a;
+  border-color: var(--grn);
+}
+
+.opt.active:hover:not(:disabled) span {
+  color: #062e1e;
+}
+
+.btn:disabled,
+.opt:disabled,
+.btnKey:disabled {
+  opacity: 0.35;
+}
+
+:root {
+  --grn: #8dff6a;
+  --grn-mid: #5fbf47;
+  --grn-dim: #2f6b28;
+  --grn-deep: #16331240;
+  --amb: #ffc04d;
+  --red: #ff5f4a;
+  --bg: #050b04;
+  --panel: #0a1a08;
+}
+
+.btnKey {
+  background: var(--grn);
+  color: #04120a;
+  border-color: var(--grn);
+  font-weight: 700;
+}
+.outcomeHeader {
+  margin-bottom: 12px;
+}
+.outcomeTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.outcomePanel {
+  margin-bottom: 12px;
+}
+.outcomeBanner {
+  margin: 10px 0 12px;
+  padding: 14px;
+  text-align: center;
+}
+.outcomeBanner.win {
+  background: var(--grn);
+  color: #04120a;
+}
+.outcomeBanner.fail {
+  background: var(--red);
+  color: #170300;
+}
+.outcomeBanner p {
+  margin: 0;
+  font-size: 48px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+.tallyTop {
+  padding: 8px 0;
+}
+.tallyRows {
+  margin-top: 14px;
+}
+.tallyRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 30px;
+  color: var(--grn-mid);
+  margin: 5px 0;
+}
+.glowNum {
+  color: var(--grn);
+  text-shadow: 0 0 4px rgba(141, 255, 106, 0.55), 0 0 12px rgba(141, 255, 106, 0.2);
+}
+.carryNote {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--grn-deep);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--amb);
+}
+
+.btnKey.major {
+  width: 100%;
+  margin-top: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  letter-spacing: 0.2em;
+}
+
+.opt {
+  text-align: left;
+  text-transform: none;
+  display: block;
+}
+
+.opt strong,
+.opt span {
+  display: block;
+}
+
+.opt span {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--grn-mid);
+}
+
+.opt.active {
+  background: var(--grn);
+  color: #04120a;
+  border-color: var(--grn);
+}
+
+.opt.active span {
+  color: #062e1e;
+}
+
+.btnGrid2,
+.btnGrid3,
+.setupGrid,
+.objectiveGrid {
+  display: grid;
+  gap: 8px;
+}
+
+.btnGrid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.btnGrid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.setupGrid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stackCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.missionTop {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, #050b04 78%, transparent);
+  padding: 10px 14px;
+}
+
+.missionTopInner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topTitle {
+  margin: 0 0 2px;
+  font-size: 18px;
+}
+
+.topLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.readouts {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.sigilBadge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 8px;
+  border: 1px solid var(--grn-dim);
+  background: rgba(8, 20, 6, 0.65);
+}
+
+.sigilBadge svg {
+  display: block;
+}
+
+.readout {
+  background: var(--grn);
+  color: #04120a;
+  min-width: 56px;
+  text-align: center;
+  padding: 6px 8px;
+}
+
+.readout.amb {
+  background: var(--amb);
+  color: #1a1000;
+}
+
+.readout.red {
+  background: var(--red);
+  color: #170300;
+}
+
+.readout p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.readout span {
+  display: block;
+  margin-top: 2px;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+.stepStrip {
+  max-width: 1160px;
+  margin: 8px auto 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.stepBtn {
+  border: 1px solid var(--grn-dim);
+  background: rgba(20, 50, 16, 0.35);
+  color: var(--grn-mid);
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 6px 8px;
+}
+
+.stepBtn.done {
+  color: var(--grn-dim);
+}
+
+.stepBtn.active {
+  background: var(--grn);
+  color: #04120a;
+  border-color: var(--grn);
+  font-weight: 700;
+}
+
+.stepTitle {
+  margin: 8px 0 0;
+  letter-spacing: 0.22em;
+  font-size: 22px;
+}
+
+.waveGroup,
+.waveMod,
+.heroCard,
+.actRow,
+.objectiveCell,
+.heroSideRow,
+.enemyRow {
+  border: 1px solid var(--grn-deep);
+  background: rgba(8, 20, 6, 0.6);
+  padding: 9px;
+}
+
+/* Readability carve-out: keep CRT globally, but reduce it on large Action Card buttons. */
+.heroCard .opt {
+  position: relative;
+  z-index: 52;
+  background: rgba(16, 42, 12, 0.88);
+  border-color: rgba(95, 191, 71, 0.75);
+}
+
+.heroCard .opt span {
+  color: #b4ff9b;
+  line-height: 1.35;
+}
+
+.heroCard .opt.active {
+  background: #b2ff98;
+  color: #04120a;
+  border-color: #b2ff98;
+}
+
+.heroCard .opt.active span {
+  color: #0a3a2a;
+}
+
+.waveList,
+.logList {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--grn-mid);
+}
+
+.waveList li,
+.logList li {
+  margin: 4px 0;
+}
+
+.actRow,
+.heroSideRow,
+.enemyRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.rowActions {
+  display: flex;
+  gap: 6px;
+}
+
+.sideActions {
+  margin-top: 6px;
+}
+
+.objectiveGrid {
+  margin-top: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.objectiveCell {
+  text-align: center;
+}
+
+.vaultBtn {
+  width: 100%;
+  border: 1px solid var(--grn-dim);
+  background: rgba(20, 50, 16, 0.35);
+  color: var(--grn);
+  font-family: inherit;
+  padding: 18px 10px;
+  text-align: center;
+}
+
+.vaultBtn.active {
+  background: var(--grn);
+  color: #04120a;
+  border-color: var(--grn);
+}
+
+.vaultBtn.idle {
+  background: var(--amb);
+  color: #1a1000;
+  border-color: var(--amb);
+}
+
+.vaultBtn:hover {
+  border-color: var(--grn);
+}
+
+.vaultNum {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vaultState {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.vaultUndo {
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  font-size: 10px;
+}
+
+.deckCleansed {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--grn-deep);
+  background: rgba(8, 20, 6, 0.6);
+  text-align: center;
+}
+
+.deckCleansedBadge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 16px;
+  background: var(--grn);
+  color: #04120a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.stateTag {
+  margin: 6px 0;
+  padding: 3px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  border: 1px solid var(--grn-dim);
+}
+
+.stateTag.active {
+  background: var(--grn);
+  color: #04120a;
+  border-color: var(--grn);
+}
+
+.stateTag.idle {
+  background: var(--amb);
+  color: #1a1000;
+  border-color: var(--amb);
+}
+
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 8px;
+  background: #050b04;
+  border-top: 1px solid var(--grn-dim);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.74);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.overlayCard {
+  width: min(920px, 100%);
+  padding: 14px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.centerBlock {
+  text-align: center;
+}
+
+.bigNum {
+  margin: 8px 0;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.badgeAmb {
+  display: inline-block;
+  background: var(--amb);
+  color: #1a1000;
+  padding: 5px 10px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.ghost {
+  opacity: 0.6;
+}
+
+@media (min-width: 960px) {
+  .missionShell {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .setupGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .objectiveGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .outcomeBanner p {
+    font-size: 64px;
+  }
+
+  .tallyRow {
+    font-size: 34px;
+  }
+}
+
+/* --- parity: energy bars + reference detail --- */
+
+.red {
+  color: var(--red);
+}
+
+.amb {
+  color: var(--amb);
+}
+
+/* Wound / supply energy bar */
+.pips {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.pip {
+  flex: 1 1 0;
+  height: 10px;
+  border: 1px solid var(--grn-dim);
+  background: transparent;
+}
+
+.pip.grn {
+  background: var(--grn);
+  border-color: var(--grn);
+}
+
+.pip.amb {
+  background: var(--amb);
+  border-color: var(--amb);
+}
+
+.pip.red {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.pip.empty {
+  background: transparent;
+}
+
+.pipsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.pipsRow .pips {
+  flex: 1 1 auto;
+  margin-top: 0;
+}
+
+/* Activation rows now stack their detail vertically */
+.actRow {
+  display: block;
+  border-width: 1px;
+}
+
+.actRow.acted {
+  opacity: 0.58;
+}
+
+.actRow.actHeroRow {
+  border-color: rgba(141, 255, 106, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(141, 255, 106, 0.08);
+  background: linear-gradient(180deg, rgba(11, 28, 9, 0.66), rgba(7, 16, 6, 0.66));
+}
+
+.actRow.actHeroRow.heroInjured {
+  border-color: rgba(255, 95, 74, 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 95, 74, 0.25),
+    inset 0 0 18px rgba(255, 95, 74, 0.12);
+  background: linear-gradient(180deg, rgba(44, 14, 11, 0.68), rgba(20, 8, 7, 0.68));
+}
+
+.actRow.actEnemyRow {
+  border-color: rgba(255, 190, 87, 0.52);
+  box-shadow: inset 0 0 0 1px rgba(255, 190, 87, 0.1);
+  background: linear-gradient(180deg, rgba(28, 20, 8, 0.62), rgba(16, 12, 6, 0.62));
+}
+
+.actRow.bossActRow {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px rgba(255, 95, 74, 0.22);
+  background: linear-gradient(180deg, rgba(45, 16, 12, 0.62), rgba(14, 7, 6, 0.62));
+}
+
+.actRowHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actRowHead .nameWithIcon {
+  flex: 1 1 auto;
+}
+
+.factionMark {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.heroFactionMark {
+  color: #ff9d8e;
+  filter: drop-shadow(0 0 4px rgba(255, 95, 74, 0.45));
+}
+
+.orkFactionMark {
+  color: #f5c36f;
+  filter: drop-shadow(0 0 4px rgba(255, 190, 87, 0.42));
+}
+
+.nameWithIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.initNum {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--amb);
+  border: 1px solid var(--grn-dim);
+  padding: 3px 6px;
+}
+
+.woundTag {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--grn-dim);
+}
+
+.woundTag.red {
+  color: var(--red);
+}
+
+.injuryBadge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #210300;
+  background: var(--red);
+  border: 1px solid var(--red);
+  padding: 2px 6px;
+  text-transform: uppercase;
+}
+
+.bossBadge {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #170300;
+  background: var(--red);
+  border: 1px solid var(--red);
+  padding: 2px 6px;
+}
+
+.statLine {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--grn);
+  white-space: pre-line;
+}
+
+.abilityLine {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--grn);
+  white-space: pre-line;
+}
+
+.actionCardLine {
+  margin: 5px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--amb);
+  white-space: pre-line;
+}
+
+.actMarkBtn {
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  border-color: var(--grn-deep);
+  color: var(--grn-mid);
+}
+
+.terminateBtn {
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  border-color: rgba(255, 95, 74, 0.45);
+  color: rgba(255, 152, 136, 0.95);
+}
+
+.terminateBtn:hover {
+  border-color: rgba(255, 95, 74, 0.75);
+  color: var(--red);
+}
+
+.abortBtn {
+  justify-self: end;
+  padding: 5px 8px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  border-color: rgba(255, 95, 74, 0.55);
+  background: rgba(60, 16, 12, 0.28);
+  color: rgba(255, 152, 136, 0.78);
+  opacity: 0.82;
+}
+
+.abortBtn:hover {
+  border-color: rgba(255, 95, 74, 0.85);
+  color: var(--red);
+  opacity: 1;
+}
+
+.behaviourLine {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--grn-mid);
+}
+
+.activateModifiers {
+  margin: 8px 0 12px;
+  border: 1px solid var(--grn-deep);
+  background: rgba(8, 20, 6, 0.35);
+  padding: 7px 8px;
+}
+
+.activateModRow {
+  margin-top: 3px;
+  border-left: 2px solid var(--grn-deep);
+  padding-left: 6px;
+}
+
+.activateLabel {
+  color: var(--grn);
+  letter-spacing: 0.18em;
+}
+
+.activateLead {
+  margin-top: 5px;
+  margin-bottom: 8px;
+}
+
+/* Strike squad side rows now stack head + bar */
+.heroSideRow {
+  display: block;
+}
+
+.heroSideHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroSideName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Hostile roster */
+.rosterRow {
+  border: 1px solid var(--grn-deep);
+  background: rgba(8, 20, 6, 0.6);
+  padding: 9px;
+}
+
+.rosterRow.bossRow {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px rgba(255, 95, 74, 0.22);
+}
+
+.rosterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rosterName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rosterRow .rowActions {
+  margin-top: 6px;
+}
+
+/* Objective tests */
+.objTests {
+  margin: 8px 0 4px;
+  border: 1px solid var(--grn-deep);
+  background: rgba(8, 20, 6, 0.6);
+  padding: 9px;
+}
+
+.objTestGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.objTestRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Relic buttons show their full rules text */
+.relicOpt strong {
+  display: block;
+}
+
+.relicOpt .smallText {
+  margin-top: 4px;
+}
+
+.relicTrayCard {
+  border: 1px solid var(--grn-deep);
+  background: rgba(8, 20, 6, 0.6);
+  padding: 10px;
+}
+
+.relicTrayCard.used {
+  border-color: rgba(255, 95, 74, 0.55);
+  background: rgba(30, 12, 9, 0.55);
+}
+
+.relicTrayHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  text-transform: uppercase;
+}
+
+.relicTrayHead strong {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.relicTrayCard .rowActions {
+  margin-top: 8px;
+}
+
+.relicRecoveryTitle {
+  margin: 8px 0 4px;
+  font-size: 30px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 0 4px rgba(141, 255, 106, 0.55), 0 0 12px rgba(141, 255, 106, 0.2);
+}
+
+.relicRecoveryGrid {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.relicPickCard {
+  border: 1px solid var(--grn-dim);
+  background: rgba(10, 26, 8, 0.72);
+  color: var(--grn);
+  text-align: left;
+  padding: 12px;
+  font-family: inherit;
+}
+
+.relicPickCard strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.relicPickCard .smallText {
+  margin-top: 8px;
+}
+
+.relicPickCard:hover {
+  border-color: var(--grn);
+  background: rgba(20, 40, 14, 0.8);
+}
+
+.relicPickCard.selected {
+  border-color: var(--grn);
+  background: var(--grn);
+  color: #04120a;
+}
+
+.relicPickCard.selected .lbl,
+.relicPickCard.selected .smallText {
+  color: #0c3a2c;
+}
+
+.relicPickAction {
+  display: block;
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.relicConfirmBtn {
+  margin-top: 14px;
+}
+
+/* Defence spawn deployment squares */
+.deploymentGrid {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deploymentRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deploymentLetter {
+  width: 16px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--grn-mid);
+}
+
+.deploymentSquares {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.deploymentSquare {
+  border: 1px solid var(--grn-dim);
+  background: rgba(20, 50, 16, 0.35);
+  color: var(--grn);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 6px 0;
+  text-align: center;
+}
+
+.deploymentSquare:hover {
+  border-color: var(--grn);
+  background: rgba(40, 90, 30, 0.5);
+}
+
+.deploymentSquare.active {
+  background: var(--amb);
+  border-color: var(--amb);
+  color: #1a1000;
+  font-weight: 700;
+}
+
+.deploymentClear {
+  width: 100%;
+  margin-top: 8px;
+}
