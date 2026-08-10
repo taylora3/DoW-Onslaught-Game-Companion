@@ -217,18 +217,7 @@ const RELICS = [
 ];
 const STORAGE_KEY = "onslaught-runner-v2";
 function scoreOf(g) {
-    const active = g.objectives.filter(o => o.state === "active").length;
-    const idle = g.objectives.filter(o => o.state === "idle").length;
-    let woundPts = 0, notInjured = 0;
-    g.heroes.forEach(id => {
-        const h = HEROES.find(x => x.id === id), st = g.heroState[id];
-        if (!st.injured) {
-            woundPts += h.wounds - st.damage;
-            notInjured += 1;
-        }
-    });
-    const total = active * 12 + idle * 6 + woundPts + notInjured * 3;
-    return { active, idle, woundPts, notInjured, total, tier: TIERS.find(t => total >= t.min).name };
+    return OnslaughtScoring.scoreOf(g, HEROES, TIERS);
 }
 function GameRunner() {
     const [game, setGame] = useState(null);
@@ -278,28 +267,13 @@ function GameRunner() {
        then Boss destroyed. The order matters — a turn where the Boss dies and the
        last healthy Hero then falls is a loss, per RAW. Never called mid-turn. */
     const checkEnd = (g, extra = []) => {
-        if (g.over)
-            return extra;
-        if (g.heroes.every(id => g.heroState[id].injured)) {
-            if (g.mode === "horde") {
-                const best = Math.max(Number(localStorage.getItem("onslaught-horde-best") || 0), g.turn);
+        return OnslaughtEndConditions.resolveEndConditions(g, extra, {
+            scoreOf,
+            readHordeBest: () => localStorage.getItem("onslaught-horde-best") || 0,
+            writeHordeBest: (best) => {
                 try { localStorage.setItem("onslaught-horde-best", String(best)); } catch (e) {}
-                g.over = { result: "horde", reason: `Squad overrun — ${g.turn} turns survived.`, turns: g.turn, best };
-                return [...extra, `HORDE ENDED — ${g.turn} turns survived.`];
-            }
-            g.over = { result: "loss", reason: "Every Hero is Injured. Bastion Theta is lost." };
-            return [...extra, "DEFEAT — all Heroes Injured."];
-        }
-        if (g.mode !== "horde" && g.phase === "defence" && g.objectives.every(o => o.state === "inactive")) {
-            g.over = { result: "loss", reason: "Every objective has been destroyed." };
-            return [...extra, "DEFEAT — all objectives inactive."];
-        }
-        if (g.mode !== "horde" && g.phase === "defence" && g.bossDestroyed) {
-            const s = scoreOf(g);
-            g.over = { result: "win", reason: "The Boss is destroyed and the Blood Ravens hold.", score: s };
-            return [...extra, `VICTORY — ${s.total} points, ${s.tier}.`];
-        }
-        return extra;
+            },
+        });
     };
     /* ---------- setup ---------- */
     const startGame = () => {
@@ -351,172 +325,53 @@ function GameRunner() {
     };
     /* ---------- spawning ---------- */
     const freeSquare = (g, letter, taken) => {
-        const max = SIDES[g.side].sectors[letter], occ = g.occupied || [];
-        for (let n = 1; n <= max; n++) {
-            const sq = `${letter}-${n}`;
-            if (!occ.includes(sq) && !taken.has(sq))
-                return sq;
-        }
-        return null;
+        return OnslaughtSpawning.freeSquare(g, letter, taken, { sides: SIDES });
     };
     const drawSector = (g) => {
-        if (!g.sectorDeck.length) {
-            g.sectorDeck = shuffle(g.sectorUsed);
-            g.sectorUsed = [];
-        }
-        const s = g.sectorDeck.pop();
-        g.sectorUsed.push(s);
-        return s;
+        return OnslaughtSpawning.drawSector(g, { shuffle });
     };
     const spawnList = (g, list, label) => {
-        let sector = drawSector(g);
-        const taken = new Set(), placements = [], skipped = [];
-        list.forEach(([type, n]) => {
-            for (let i = 0; i < n; i++) {
-                if (countOnBoard(g.board, type) >= ENEMIES[type].supply) {
-                    skipped.push(ENEMIES[type].name);
-                    continue;
-                }
-                let sq = freeSquare(g, sector, taken);
-                if (!sq) {
-                    sector = drawSector(g);
-                    sq = freeSquare(g, sector, taken);
-                }
-                if (!sq) {
-                    skipped.push(ENEMIES[type].name);
-                    continue;
-                }
-                taken.add(sq);
-                g.occupied.push(sq);
-                g.board.push({ id: uid(), type, sq });
-                placements.push({ type, sq });
-            }
+        return OnslaughtSpawning.spawnList(g, list, label, {
+            sides: SIDES,
+            enemies: ENEMIES,
+            uid,
+            shuffle,
+            countOnBoard,
         });
-        return { label: `${label} — Sector ${sector}`, placements, skipped };
     };
     const spawnWave = () => {
         const g = clone(game);
-        const groups = [], notes = [];
         if (g.mode === "horde") {
-            if (!g.majorDeck.length) { g.majorDeck = shuffle(g.majorUsed); g.majorUsed = []; }
-            const major = g.majorDeck.pop(); g.majorUsed.push(major);
-            groups.push(spawnList(g, major.list, "Major wave"));
-            if (!g.minorDeck.length) { g.minorDeck = shuffle(g.minorUsed); g.minorUsed = []; }
-            const minor = g.minorDeck.pop(); g.minorUsed.push(minor);
-            groups.push(spawnList(g, minor.list, "Minor wave"));
-            if ((g.escalations || []).includes(12)) {
-                if (!g.minorDeck.length) { g.minorDeck = shuffle(g.minorUsed); g.minorUsed = []; }
-                const minor2 = g.minorDeck.pop(); g.minorUsed.push(minor2);
-                groups.push(spawnList(g, minor2.list, "Endless Waves — second Minor"));
-            }
-            g.lastWave = { title: `Turn ${g.turn} spawn`, groups, notes };
-            update(g, [`Turn ${g.turn}: Major + ${g.escalations?.includes(12) ? "2 Minor" : "Minor"} spawned.`]);
+            const result = OnslaughtSpawnWave.resolveHordeSpawnWave(g, {
+                shuffle,
+                spawnList,
+            });
+            update(g, result.entries);
             return;
         }
-        let guard = 0, done = false;
-        while (!done && guard++ < 20) {
-            if (!g.majorDeck.length) {
-                if (!g.bossSpawned) {
-                    const boss = BOSSES[Math.floor(Math.random() * BOSSES.length)];
-                    const sector = drawSector(g);
-                    const sq = freeSquare(g, sector, new Set()) || `${sector}-1`;
-                    g.occupied.push(sq);
-                    g.board.push({ id: uid(), type: `boss:${boss.id}`, sq });
-                    g.boss = { ...boss, damage: 0 };
-                    g.bossSpawned = true;
-                    groups.push({ label: `BOSS — Sector ${sector}`, placements: [{ type: `boss:${boss.id}`, sq }], skipped: [] });
-                    notes.push("Return all spent Special Action cards to the Heroes that used them.");
-                    notes.push("No further Enemies spawn. Enemies now ignore objectives and hunt Heroes.");
-                }
-                else
-                    notes.push("Boss is on the board — no spawning.");
-                done = true;
-                break;
-            }
-            const card = g.majorDeck.pop();
-            g.majorUsed.push(card);
-            if (card.k === "spawn") {
-                groups.push(spawnList(g, card.list, "Major wave"));
-                done = true;
-            }
-            else {
-                groups.push({ modifier: true, k: card.k, name: card.name, text: card.text, good: card.good });
-                if (card.defer === "bonusMinor")
-                    g.pendingBonusMinor = true;
-                if (card.k === "surge")
-                    g.spent = {};
-            }
-        }
-        if (!g.bossSpawned) {
-            if (!g.minorDeck.length) {
-                g.minorDeck = shuffle(g.minorUsed);
-                g.minorUsed = [];
-            }
-            if (g.minorDeck.length) {
-                const mc = g.minorDeck.pop();
-                g.minorUsed.push(mc);
-                groups.push(spawnList(g, mc.list, "Minor wave"));
-            }
-        }
-        if (g.pendingBonusMinor && !g.bossSpawned) {
-            if (!g.minorDeck.length) {
-                g.minorDeck = shuffle(g.minorUsed);
-                g.minorUsed = [];
-            }
-            if (g.minorDeck.length) {
-                const mc = g.minorDeck.pop();
-                g.minorUsed.push(mc);
-                groups.push(spawnList(g, mc.list, "Bonus Minor — They Keep Coming!"));
-            }
-            g.pendingBonusMinor = false;
-        }
-        g.lastWave = { title: `Turn ${g.turn} spawn`, groups, notes };
-        update(g, [`Turn ${g.turn} spawn resolved.`]);
+        const result = OnslaughtSpawnWave.resolveStandardSpawnWave(g, {
+            shuffle,
+            bosses: BOSSES,
+            uid,
+            random: Math.random,
+            drawSector,
+            freeSquare,
+            spawnList,
+        });
+        update(g, result.entries);
     };
     const beginDefence = () => {
         const g = clone(game);
-        const cfg = DIFFICULTY[g.diff];
-        const mods = [
-            ...shuffle(TWISTS).slice(0, cfg.twists).map(t => ({ k: "twist", ...t })),
-            ...Array.from({ length: cfg.surges }, () => ({ k: "surge", ...SURGE })),
-        ];
-        g.majorDeck = shuffle([...g.majorDeck, ...g.majorUsed, ...mods]);
-        g.majorUsed = [];
-        g.minorDeck = shuffle([...g.minorDeck, ...g.minorUsed]);
-        g.minorUsed = [];
-        g.phase = "defence";
-        g.turn = 1;
-        g.step = 0;
-        g.activated = [];
-        g.spent = {};
-        g.chosen = Object.fromEntries(g.heroes.map(id => [id, "martial"]));
-        g.lastWave = null;
-        g.setupWave = null;
-        g.occupied = [];
-        /* p25 step 5 counts ACTIVE objectives, and only step 6 wakes the inactive ones.
-           Count before the flip, or the relic draw is always the maximum. */
-        const active = g.objectives.filter(o => o.state === "active").length;
-        /* Barachius — Keeper of Relics: reveal one extra, keep two. */
-        const keeper = g.heroes.includes("barachius");
-        const reveal = active + 1 + (keeper ? 1 : 0), keep = keeper ? 2 : 1;
-        g.relicOffer = shuffle(RELICS).slice(0, Math.min(reveal, RELICS.length)).map(r => r.id);
-        g.relicSelected = [];
-        g.relicKeep = Math.min(keep, g.relicOffer.length);
-        g.relicPending = g.relicKeep > 0;
-        g.objectives = g.objectives.map(o => ({ ...o, state: o.state === "inactive" ? "active" : o.state }));
-        g.heroes.forEach(id => {
-            const h = HEROES.find(x => x.id === id), st = g.heroState[id];
-            if (cfg.regain === "All") {
-                st.damage = 0;
-                st.injured = false;
-            }
-            else {
-                const n = parseInt(cfg.regain, 10);
-                st.damage = Math.max(0, st.damage - n);
-                if (st.injured && st.damage < h.wounds)
-                    st.injured = false;
-            }
+        const summary = OnslaughtDefenceTransition.applyDefenceTransition(g, {
+            difficulty: DIFFICULTY,
+            twists: TWISTS,
+            surge: SURGE,
+            relics: RELICS,
+            heroes: HEROES,
+            shuffle,
+            activateInactiveObjectives: OnslaughtObjectives.activateInactiveObjectives,
         });
+        const { active, reveal, keep, keeper, cfg } = summary;
         update(g, [
             `1. Heroes regain ${cfg.regain} wounds and redeploy to any square (not walls, objectives, or a square holding another Hero).`,
             `2. Return all spent Special Action cards.`,
@@ -653,89 +508,56 @@ function GameRunner() {
     /* ---------- board & wounds ---------- */
     const destroyOne = (type) => {
         const g = clone(game);
-        const idx = g.board.map(e => e.type).lastIndexOf(type);
-        if (idx === -1)
+        const msgs = OnslaughtActions.destroyOne(g, type, { enemies: ENEMIES });
+        if (!msgs.length)
             return;
-        g.board.splice(idx, 1);
-        update(g, [`${ENEMIES[type].name} destroyed.`]);
+        update(g, msgs);
     };
     const addOne = (type) => {
         const g = clone(game);
-        if (countOnBoard(g.board, type) >= ENEMIES[type].supply)
+        if (!OnslaughtActions.addOne(g, type, {
+            enemies: ENEMIES,
+            uid,
+            countOnBoard,
+        }))
             return;
-        g.board.push({ id: uid(), type, sq: "manual" });
         update(g, null);
     };
     const bossWound = (delta) => {
         const g = clone(game);
         if (!g.boss)
             return;
-        g.boss.damage = Math.max(0, Math.min(g.boss.wounds, g.boss.damage + delta));
-        let msgs = [];
-        if (g.boss.damage >= g.boss.wounds) {
-            const name = g.boss.name;
-            g.board = g.board.filter(x => !x.type.startsWith("boss:"));
-            g.boss = null;
-            g.bossDestroyed = true;
-            msgs = [`${name} destroyed — play the turn out; victory is confirmed at end of turn.`];
-        }
+        const msgs = OnslaughtActions.bossWound(g, delta);
         update(g, msgs);
     };
     const heroWound = (id, delta) => {
         const g = clone(game);
-        const h = HEROES.find(x => x.id === id), st = g.heroState[id];
-        st.damage = Math.max(0, Math.min(h.wounds, st.damage + delta));
-        let msgs = [];
-        if (st.damage >= h.wounds && !st.injured) {
-            st.injured = true;
-            msgs = [`${h.short} is Injured — flip the datacard.`];
-        }
-        else if (st.damage < h.wounds && st.injured) {
-            st.injured = false;
-            msgs = [`${h.short} is no longer Injured.`];
-        }
+        const msgs = OnslaughtActions.heroWound(g, id, delta, { heroes: HEROES });
         update(g, msgs);
     };
     const toggleSquare = (sq) => {
         const g = clone(game);
-        const occ = g.occupied || [];
-        g.occupied = occ.includes(sq) ? occ.filter(x => x !== sq) : [...occ, sq];
+        OnslaughtActions.toggleSquare(g, sq);
         update(g, null);
     };
-    const clearSquares = () => { const g = clone(game); g.occupied = []; update(g, ["Deployment squares cleared."]); };
+    const clearSquares = () => {
+        const g = clone(game);
+        const msgs = OnslaughtActions.clearSquares(g);
+        update(g, msgs);
+    };
     const chooseCard = (heroId, cardId) => {
         const g = clone(game);
-        g.chosen = g.chosen || {};
-        g.spent = g.spent || {};
-        const prev = g.chosen[heroId];
-        if (prev === "special" && g.spent[heroId] === g.turn)
-            delete g.spent[heroId];
-        if (prev === cardId) {
-            delete g.chosen[heroId];
-            update(g, null);
-            return;
-        }
-        g.chosen[heroId] = cardId;
-        if (cardId === "special")
-            g.spent[heroId] = g.turn;
+        OnslaughtActions.chooseCard(g, heroId, cardId);
         update(g, null);
     };
     const toggleActivated = (key) => {
         const g = clone(game);
-        g.activated = g.activated.includes(key) ? g.activated.filter(k => k !== key) : [...g.activated, key];
+        OnslaughtActions.toggleActivated(g, key);
         update(g, null);
     };
     const stepObjective = (n, dir) => {
         const g = clone(game);
-        const order = ["inactive", "idle", "active"];
-        g.objectives = g.objectives.map(o => {
-            if (o.n !== n)
-                return o;
-            if (g.phase === "assault")
-                return { ...o, state: dir > 0 ? "active" : "inactive" };
-            const i = order.indexOf(o.state);
-            return { ...o, state: order[Math.max(0, Math.min(2, i + dir))] };
-        });
+        g.objectives = OnslaughtObjectives.applyObjectiveStep(g.objectives, n, g.phase, dir);
         update(g, null);
     };
     const resetGame = () => { setGame(null); setLog([]); persist(null, []); };
