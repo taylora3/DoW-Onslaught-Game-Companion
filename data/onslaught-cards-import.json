@@ -1,0 +1,2590 @@
+{
+  "cards": [
+    {
+      "id": "en-meganob",
+      "name": "Meganob",
+      "type": "enemy",
+      "subtitle": "Alpha",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "9"
+        },
+        {
+          "label": "MOVE",
+          "value": "3"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 4+"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 6+ [KB]"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-2"
+        }
+      ],
+      "body": "Savage Demise: when this Enemy is destroyed by an attack, roll one dice — on a 4+ it attacks immediately (if able), and is then removed from the board.",
+      "flavour": "",
+      "tags": [
+        "alpha",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verified from close-up."
+    },
+    {
+      "id": "en-nob-alpha",
+      "name": "Nob (Alpha)",
+      "type": "enemy",
+      "subtitle": "Alpha",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "5"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 5+ [KB]"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 6+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-1"
+        }
+      ],
+      "body": "Fierce Onslaught: in the Defence phase, this Enemy's Move value is 5 during the turn it is set up on the board.",
+      "flavour": "",
+      "tags": [
+        "alpha",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "en-boy",
+      "name": "Boy",
+      "type": "enemy",
+      "subtitle": "Alpha",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "7"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 6+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 6+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        }
+      ],
+      "body": "",
+      "flavour": "",
+      "tags": [
+        "alpha",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verified from close-up: no ability — the baseline grunt."
+    },
+    {
+      "id": "en-mek",
+      "name": "Mek",
+      "type": "enemy",
+      "subtitle": "Beta",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "7"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "4D 6+ [KB]"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 4+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-1"
+        }
+      ],
+      "body": "Mekaniak: can move through other Enemy pieces (but cannot end a move on any game piece). In the Defence phase, when moving, if it is not already adjacent to an active/idle objective and there is no Enemy Boss on the board, it always moves as close as possible to the nearest active or idle objective.",
+      "flavour": "",
+      "tags": [
+        "beta",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verified from close-up. Note the 4-dice ranged profile — heaviest volume of shots among normal enemies, but only hitting on 6s."
+    },
+    {
+      "id": "en-kommando",
+      "name": "Kommando",
+      "type": "enemy",
+      "subtitle": "Beta",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "5"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 4+ [KB]"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        }
+      ],
+      "body": "Stealthy Cunning: this Enemy can only be attacked by adjacent Heroes.",
+      "flavour": "",
+      "tags": [
+        "beta",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "en-gretchin",
+      "name": "Gretchin",
+      "type": "enemy",
+      "subtitle": "Beta",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "3"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 6+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 6+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 6+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        }
+      ],
+      "body": "Sneaky Gits: when a Hero starts a move (not Knockback or Indomitable Assault movement), roll one dice per Gretchin adjacent to that Hero. If any rolls a 6, the Hero loses 1 wound after finishing the move.",
+      "flavour": "",
+      "tags": [
+        "beta",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "en-burnaboy",
+      "name": "Burna Boy",
+      "type": "enemy",
+      "subtitle": "Gamma",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "7"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 6+"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 6+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-1"
+        }
+      ],
+      "body": "Scorch and Burn: instead of attacking one Hero on its activation, this Enemy attacks the two closest Heroes (roll each separately). If only one Hero is available, it attacks once.",
+      "flavour": "",
+      "tags": [
+        "gamma",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "en-loota",
+      "name": "Loota",
+      "type": "enemy",
+      "subtitle": "Gamma",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "3"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "3D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 4+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-1"
+        }
+      ],
+      "body": "Dakka! Dakka!: each time this Enemy attacks, if one or more non-adjacent Heroes are visible to it, it attacks one of them with its ranged weapon instead of using melee on an adjacent Hero.",
+      "flavour": "",
+      "tags": [
+        "gamma",
+        "ork",
+        "ranged-preference"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "This is the attack-priority override we hypothesised — Lootas shoot over swinging. All stats verified from close-up."
+    },
+    {
+      "id": "en-nob-gamma",
+      "name": "Nob (Gamma)",
+      "type": "enemy",
+      "subtitle": "Gamma",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "5"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "3D 5+ [KB]"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 6+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-1"
+        }
+      ],
+      "body": "Fierce Onslaught: in the Defence phase, this Enemy's Move value is 5 during the turn it is set up on the board.",
+      "flavour": "",
+      "tags": [
+        "gamma",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "en-weirdboy",
+      "name": "Weirdboy",
+      "type": "enemy",
+      "subtitle": "Boss",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "9"
+        },
+        {
+          "label": "MOVE",
+          "value": "5"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 6+"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 6+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "8"
+        }
+      ],
+      "body": "Unleash the Waaagh!:\n• At the start of the turn, roll one dice. 1-3: this Enemy regains 1 wound. 4-6: subtract 2 from every Enemy's Initiative (min 1) this turn.\n• Instead of attacking one Hero on its activation, it attacks every visible Hero (roll each separately).",
+      "flavour": "",
+      "tags": [
+        "boss",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verify wound count from track (read as 8). Horde: the Threat Escalation step spawns one random Boss NOT CURRENTLY on the board, so a destroyed Boss returns to the pool and can spawn again at full wounds. Leaving Bosses alive therefore shuts off further Boss spawns; killing them keeps the tap open."
+    },
+    {
+      "id": "en-bigmek",
+      "name": "Big Mek",
+      "type": "enemy",
+      "subtitle": "Boss",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "1"
+        },
+        {
+          "label": "MOVE",
+          "value": "5"
+        },
+        {
+          "label": "MELEE",
+          "value": "—"
+        },
+        {
+          "label": "RANGED",
+          "value": "3D 3+ [KB]"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 3+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-1"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "8"
+        }
+      ],
+      "body": "Eradicate the Weak:\n• Always attacks with its ranged weapon, and may do so against adjacent Heroes.\n• Always targets the visible Hero with the fewest wounds remaining.\n• Attacks twice per activation (may hit the same Hero twice).",
+      "flavour": "",
+      "tags": [
+        "boss",
+        "ork",
+        "ranged-preference"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "No melee weapon. Verify wound count (read as 8). Horde: the Threat Escalation step spawns one random Boss NOT CURRENTLY on the board, so a destroyed Boss returns to the pool and can spawn again at full wounds. Leaving Bosses alive therefore shuts off further Boss spawns; killing them keeps the tap open."
+    },
+    {
+      "id": "en-warboss",
+      "name": "Warboss",
+      "type": "enemy",
+      "subtitle": "Boss",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "3"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "4D 4+"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 4+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-2"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "8"
+        }
+      ],
+      "body": "Brutish Strength:\n• Ignores the Knockback rule on weapons Heroes attack it with.\n• Instead of attacking one Hero on its activation, it attacks every adjacent Hero once (roll each separately).",
+      "flavour": "",
+      "tags": [
+        "boss",
+        "ork"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verify wound count (read as 8). Horde: the Threat Escalation step spawns one random Boss NOT CURRENTLY on the board, so a destroyed Boss returns to the pool and can spawn again at full wounds. Leaving Bosses alive therefore shuts off further Boss spawns; killing them keeps the tap open."
+    },
+    {
+      "id": "hero-xacharus",
+      "name": "Judiciar Xacharus",
+      "type": "hero",
+      "subtitle": "Judiciar",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "2"
+        },
+        {
+          "label": "MOVE",
+          "value": "5"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 3+ [KB]"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Indomitable Assault: once per turn, when this Hero's melee attack moves an Enemy via Knockback, the Hero may step into the square the Enemy vacated.",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "type-judiciar"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verified from close-up: Objectives 2D 5+, wound track 10."
+    },
+    {
+      "id": "hero-kastiel",
+      "name": "Chaplain Kastiel",
+      "type": "hero",
+      "subtitle": "Chaplain",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "8"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "4D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 4+"
+        },
+        {
+          "label": "OBJ",
+          "value": "3D 4+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-1"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Righteous Fury: when this Hero activates, it may attack and move in either order.",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "unlock-after-first-game",
+        "type-chaplain"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verify melee dice count (read as 4D)."
+    },
+    {
+      "id": "hero-barachius",
+      "name": "Brother Barachius",
+      "type": "hero",
+      "subtitle": "Bladeguard Ancient",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "6"
+        },
+        {
+          "label": "MOVE",
+          "value": "5"
+        },
+        {
+          "label": "MELEE",
+          "value": "2D 6+"
+        },
+        {
+          "label": "RANGED",
+          "value": "3D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 2+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-1"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Keeper of Relics: in the Defence phase Setup step, reveal 1 additional Relic card and keep 2 Relics instead of 1.\n\n(Horde mode replacement — Direst Moment: once per game, while not Injured, use one Relic not yet gained this game; it can no longer be gained.)",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "type-bg-ancient"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Best objective-fixer in the squad (2+)."
+    },
+    {
+      "id": "hero-aphrael",
+      "name": "Brother Aphrael",
+      "type": "hero",
+      "subtitle": "Eradicator",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "6"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 4+ [KB]"
+        },
+        {
+          "label": "OBJ",
+          "value": "3D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Searing Beam: when attacking with a ranged weapon, this Hero may target an Enemy that is not visible to it, provided the Enemy is within 5 squares.",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "type-eradicator"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verified from close-up: Objectives 3D 5+ (not 4D), wound track 10."
+    },
+    {
+      "id": "hero-zaephus",
+      "name": "Brother Zaephus",
+      "type": "hero",
+      "subtitle": "Bladeguard Veteran",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "4"
+        },
+        {
+          "label": "MOVE",
+          "value": "5"
+        },
+        {
+          "label": "MELEE",
+          "value": "3D 4+ [KB]"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 6+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Stalwart: when this Hero is attacked by a weapon with the Knockback rule, you may choose to ignore the Knockback.",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "type-bg-veteran"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "hero-xacharus-inj",
+      "name": "Judiciar Xacharus (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "2"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Wide Strike Special Action card.",
+      "flavour": "A forbidding figure garbed in black, Xacharus has sworn a vow of silence to better contemplate his duty to the Emperor. In battle, he is a lethal executioner who hews his foes with his relic blade and leads the battle line with unswerving resolve.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-judiciar"
+      ],
+      "variantOf": "Judiciar Xacharus",
+      "isVariant": false,
+      "notes": "Injured side also carries Service Record + Highest Horde Turn campaign trackers. Lore paragraph omitted — add from card if wanted."
+    },
+    {
+      "id": "hero-kastiel-inj",
+      "name": "Chaplain Kastiel (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "8"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Force of Rage Special Action card.",
+      "flavour": "Driven by a zealot's fervour, Kastiel sets about his enemies with fury. Wielding his crozius arcanum, both a powerful weapon and symbol of office, he prosecutes his duties as Chaplain with vigour. Hurling litanies of hatred against his foes, he inspires his fellow Blood Ravens to even greater acts of heroism and honour.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-chaplain"
+      ],
+      "variantOf": "Chaplain Kastiel",
+      "isVariant": false,
+      "notes": "Service Record (injured side): four checkboxes, one per difficulty level, for Games Won While Not Injured; plus one write-in box for Highest Horde Turn Completed. Structure only - campaign ticks are deliberately NOT stored in this file, because imports replace it wholesale and would wipe them."
+    },
+    {
+      "id": "hero-barachius-inj",
+      "name": "Brother Barachius (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "6"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Unveil the Relic Special Action card.",
+      "flavour": "Honoured Barachius has borne the sacred icon of the Blood Ravens across innumerable battlefields. He is a trusted relic bearer of the Chapter, his armour replete with purity seals to mark his many great deeds as Bladeguard Ancient. Many are the conflicts in which Barachius' presence has turned certain defeat into victory.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-bg-ancient"
+      ],
+      "variantOf": "Brother Barachius",
+      "isVariant": false,
+      "notes": "Service Record (injured side): four checkboxes, one per difficulty level, for Games Won While Not Injured; plus one write-in box for Highest Horde Turn Completed. Structure only - campaign ticks are deliberately NOT stored in this file, because imports replace it wholesale and would wipe them."
+    },
+    {
+      "id": "hero-aphrael-inj",
+      "name": "Brother Aphrael (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "6"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Sweeping Firepower Special Action card.",
+      "flavour": "Known as the anchor by his fellow Blood Ravens, Aphrael is often found in the rearguard of an assault where he provides lethal covering fire. He is a dependable and steady fighter, eliminating his foes with searing shots.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-eradicator"
+      ],
+      "variantOf": "Brother Aphrael",
+      "isVariant": false,
+      "notes": "Service Record (injured side): four checkboxes, one per difficulty level, for Games Won While Not Injured; plus one write-in box for Highest Horde Turn Completed. Structure only - campaign ticks are deliberately NOT stored in this file, because imports replace it wholesale and would wipe them."
+    },
+    {
+      "id": "hero-zaephus-inj",
+      "name": "Brother Zaephus (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "4"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Defensive Stance Special Action card.",
+      "flavour": "An experienced duellist, Zaephus has devoted himself to the mastery of the sword and shield. He is a patient fighter, waiting for the perfect moment to strike to inflict the most damage. Utterly selfless, he will gladly hold the breach so that his battle-brothers might advance unhindered.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-bg-veteran"
+      ],
+      "variantOf": "Brother Zaephus",
+      "isVariant": false,
+      "notes": "Service Record (injured side): four checkboxes, one per difficulty level, for Games Won While Not Injured; plus one write-in box for Highest Horde Turn Completed. Structure only - campaign ticks are deliberately NOT stored in this file, because imports replace it wholesale and would wipe them."
+    },
+    {
+      "id": "hero-utharel",
+      "name": "Brother Utharel",
+      "type": "hero",
+      "subtitle": "Bladeguard Veteran",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "4"
+        },
+        {
+          "label": "MOVE",
+          "value": "5"
+        },
+        {
+          "label": "MELEE",
+          "value": "3D 4+ [KB]"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 6+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Stalwart: when this Hero is attacked by a weapon with the Knockback rule, you may choose to ignore the Knockback.",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "type-bg-veteran"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Healthy side not photographed - stat block is the Bladeguard Veteran datacard, confirmed by the owner as identical to Brother Zaephus. Injured side photo-verified."
+    },
+    {
+      "id": "hero-utharel-inj",
+      "name": "Brother Utharel (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "4"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Defensive Stance Special Action card.",
+      "flavour": "Utharel is an aggressive warrior who believes attack is the best form of defence. With a steady advance, he metes out death and retribution. His master-crafted power sword has ended the lives of many heretics, mutants and xenos but it is the Orks whom Utharel most yearns to slay.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-bg-veteran"
+      ],
+      "variantOf": "Brother Utharel",
+      "isVariant": false,
+      "notes": "Service Record (injured side): four checkboxes, one per difficulty level, for Games Won While Not Injured; plus one write-in box for Highest Horde Turn Completed. Structure only - campaign ticks are deliberately NOT stored in this file, because imports replace it wholesale and would wipe them."
+    },
+    {
+      "id": "hero-menadiel",
+      "name": "Brother Menadiel",
+      "type": "hero",
+      "subtitle": "Bladeguard Veteran",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "4"
+        },
+        {
+          "label": "MOVE",
+          "value": "5"
+        },
+        {
+          "label": "MELEE",
+          "value": "3D 4+ [KB]"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "2D 6+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Stalwart: when this Hero is attacked by a weapon with the Knockback rule, you may choose to ignore the Knockback.",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "type-bg-veteran"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Healthy side not photographed - stat block is the Bladeguard Veteran datacard, confirmed by the owner as identical to Brother Zaephus. Injured side photo-verified."
+    },
+    {
+      "id": "hero-menadiel-inj",
+      "name": "Brother Menadiel (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "4"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Defensive Stance Special Action card.",
+      "flavour": "Menadiel has fought in countless battles and across almost every potential theatre of war. An extremely capable warrior, he combines his skill at arms with a veteran's guile, reading his enemy's attacks and unpicking their defences for a focused devastating blow.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-bg-veteran"
+      ],
+      "variantOf": "Brother Menadiel",
+      "isVariant": false,
+      "notes": "Service Record (injured side): four checkboxes, one per difficulty level, for Games Won While Not Injured; plus one write-in box for Highest Horde Turn Completed. Structure only - campaign ticks are deliberately NOT stored in this file, because imports replace it wholesale and would wipe them."
+    },
+    {
+      "id": "hero-arkos",
+      "name": "Brother Arkos",
+      "type": "hero",
+      "subtitle": "Eradicator",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "6"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 4+ [KB]"
+        },
+        {
+          "label": "OBJ",
+          "value": "3D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Searing Beam: when attacking with a ranged weapon, this Hero may target an Enemy that is not visible to it, provided the Enemy is within 5 squares.",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "type-eradicator"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Healthy side photographed; readable values agree with the Eradicator datacard (Brother Aphrael). Dice pip counts not independently counted from that photo - values carried from the verified Aphrael record. Injured side photo-verified."
+    },
+    {
+      "id": "hero-arkos-inj",
+      "name": "Brother Arkos (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "6"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Sweeping Firepower Special Action card.",
+      "flavour": "Arkos fought in the Acheron Campaign, where he lost his eye in battle against the Orks and has an unabiding hatred for these creatures. A bionic replacement serves in its place, adding to the Blood Raven's already grizzled appearance. A stoic fighter, Arkos rarely gives ground. With feet planted, he unleashes devastation with his melta rifle.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-eradicator"
+      ],
+      "variantOf": "Brother Arkos",
+      "isVariant": false,
+      "notes": "Service Record (injured side): four checkboxes, one per difficulty level, for Games Won While Not Injured; plus one write-in box for Highest Horde Turn Completed. Structure only - campaign ticks are deliberately NOT stored in this file, because imports replace it wholesale and would wipe them."
+    },
+    {
+      "id": "hero-rathion",
+      "name": "Brother Rathion",
+      "type": "hero",
+      "subtitle": "Eradicator",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "6"
+        },
+        {
+          "label": "MOVE",
+          "value": "4"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "2D 4+ [KB]"
+        },
+        {
+          "label": "OBJ",
+          "value": "3D 5+"
+        },
+        {
+          "label": "TOUGH",
+          "value": "-"
+        },
+        {
+          "label": "WOUNDS",
+          "value": "10"
+        }
+      ],
+      "body": "Searing Beam: when attacking with a ranged weapon, this Hero may target an Enemy that is not visible to it, provided the Enemy is within 5 squares.",
+      "flavour": "",
+      "tags": [
+        "hero",
+        "blood-ravens",
+        "type-eradicator"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Healthy side photographed; readable values agree with the Eradicator datacard (Brother Aphrael). Dice pip counts not independently counted from that photo - values carried from the verified Aphrael record. Injured side photo-verified."
+    },
+    {
+      "id": "hero-rathion-inj",
+      "name": "Brother Rathion (Injured)",
+      "type": "hero",
+      "subtitle": "Injured side",
+      "stats": [
+        {
+          "label": "INIT",
+          "value": "6"
+        },
+        {
+          "label": "MOVE",
+          "value": "2"
+        },
+        {
+          "label": "MELEE",
+          "value": "1D 5+"
+        },
+        {
+          "label": "RANGED",
+          "value": "1D 5+"
+        },
+        {
+          "label": "OBJ",
+          "value": "1D 5+"
+        }
+      ],
+      "body": "Battle Scar: cannot use the Sweeping Firepower Special Action card.",
+      "flavour": "An ambitious warrior, Rathion desires to prove his mettle in hopes of rising within the ranks of his Chapter. Often first into the fray and eager to take the fight to the enemy, he wields his melta rifle with terrifying efficiency.",
+      "tags": [
+        "hero",
+        "injured",
+        "type-eradicator"
+      ],
+      "variantOf": "Brother Rathion",
+      "isVariant": false,
+      "notes": "Service Record (injured side): four checkboxes, one per difficulty level, for Games Won While Not Injured; plus one write-in box for Highest Horde Turn Completed. Structure only - campaign ticks are deliberately NOT stored in this file, because imports replace it wholesale and would wipe them."
+    },
+    {
+      "id": "act-ceramite",
+      "name": "Ceramite Breakthrough",
+      "type": "action",
+      "subtitle": "General Action · all Heroes",
+      "stats": [],
+      "body": "For this turn:\n• Add 2 to this Hero's Move value.\n• When moving, this Hero can pass through Enemy game pieces, but cannot end its move on any game piece.",
+      "flavour": "",
+      "tags": [
+        "action",
+        "general"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "General Actions return to the Hero at end of turn (reusable every turn). Owner-confirmed: every model has its own set of 3 Action cards (2 General + 1 Special), so 27 physical cards across 7 designs. Spent Specials are tracked per model, not per datacard type."
+    },
+    {
+      "id": "act-martial",
+      "name": "Martial Mastery",
+      "type": "action",
+      "subtitle": "General Action · all Heroes",
+      "stats": [],
+      "body": "Once this turn, when this Hero makes an attack, re-roll one of the dice rolled for that attack.",
+      "flavour": "",
+      "tags": [
+        "action",
+        "general"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "General Actions return to the Hero at end of turn (reusable every turn). Owner-confirmed: every model has its own set of 3 Action cards (2 General + 1 Special), so 27 physical cards across 7 designs. Spent Specials are tracked per model, not per datacard type."
+    },
+    {
+      "id": "act-widestrike",
+      "name": "Wide Strike",
+      "type": "action",
+      "subtitle": "Special Action · Judiciar",
+      "stats": [
+        {
+          "label": "MELEE",
+          "value": "1D 4+ [KB]"
+        }
+      ],
+      "body": "When this Hero attacks this turn, it may use the melee weapon shown here instead of its datacard weapon.\n\nThis weapon can attack up to three different Enemies adjacent to this Hero (roll for each separately).",
+      "flavour": "",
+      "tags": [
+        "action",
+        "special",
+        "judiciar"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Special Actions are discarded when used and return at phase boundaries. Pairs with Indomitable Assault — each Knockback can open a square to step into."
+    },
+    {
+      "id": "act-unveil",
+      "name": "Unveil the Relic",
+      "type": "action",
+      "subtitle": "Special Action · Bladeguard Ancient",
+      "stats": [],
+      "body": "For this turn:\n• This Hero has an Initiative value of 2.\n• Each time this Hero, or another visible Hero, attacks with a weapon, add 1 to the number of dice rolled (applied after the Enemy's Tough reduction).",
+      "flavour": "",
+      "tags": [
+        "action",
+        "special",
+        "ancient"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Squad-wide damage buff keyed to visibility from Barachius — positioning matters. The post-Tough timing means it effectively cancels one point of Tough."
+    },
+    {
+      "id": "act-defensive",
+      "name": "Defensive Stance",
+      "type": "action",
+      "subtitle": "Special Action · Bladeguard Veteran",
+      "stats": [],
+      "body": "This Hero's Tough value improves by −1 die for this turn (attackers subtract 1 additional die).\n\nSelect one other Hero (excluding another Bladeguard Veteran). This turn, while this Hero is adjacent to that Hero, that Hero's Tough also improves by −1 die.",
+      "flavour": "",
+      "tags": [
+        "action",
+        "special",
+        "bladeguard-veteran"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Buddy-shield aura. The 'excluding another Bladeguard Veteran' clause exists because each model carries its own set of Action cards, so two Bladeguard Veterans in one force can each play Defensive Stance independently - the clause stops them shielding each other."
+    },
+    {
+      "id": "act-forceofrage",
+      "name": "Force of Rage",
+      "type": "action",
+      "subtitle": "Special Action · Chaplain",
+      "stats": [],
+      "body": "For this turn:\n• This Hero has an Initiative value of 3.\n• Each time an Enemy within 5 squares of this Hero activates, it must move as close as possible to this Hero, regardless of any other rules.",
+      "flavour": "",
+      "tags": [
+        "action",
+        "special",
+        "chaplain"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "A taunt that overrides ALL behaviour scripts — including objective-seeking (Mekaniak) and Defence objective pressure. The premier objective-defence tool."
+    },
+    {
+      "id": "act-sweeping",
+      "name": "Sweeping Firepower",
+      "type": "action",
+      "subtitle": "Special Action · Eradicator",
+      "stats": [
+        {
+          "label": "RANGED",
+          "value": "1D 3+ [KB]"
+        }
+      ],
+      "body": "When this Hero attacks this turn, it may use the ranged weapon shown here instead of its datacard weapon.\n\nThis weapon may attack Enemies adjacent to this Hero and, instead of attacking one Enemy, may attack two different Enemies that are adjacent to one another (roll for each separately).",
+      "flavour": "",
+      "tags": [
+        "action",
+        "special",
+        "eradicator"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Explicitly breaks the ranged-can't-target-adjacent rule — the only place in the box that does."
+    },
+    {
+      "id": "rel-regenics",
+      "name": "Superhuman Regenics",
+      "type": "event",
+      "subtitle": "Relic · one use",
+      "stats": [],
+      "body": "Use once, at the end of a turn in which a Hero becomes Injured. That Hero regains 2 wounds and is no longer Injured.",
+      "flavour": "",
+      "tags": [
+        "relic"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "The only un-Injure effect outside Defence setup / Horde Recover — interacts with our immediate-end-conditions ruling: it triggers at end of turn, so it CANNOT save you from the last Hero going down (game already over). Worth a table ruling if that feels wrong."
+    },
+    {
+      "id": "rel-phase",
+      "name": "Phase Alterator",
+      "type": "event",
+      "subtitle": "Relic · one use",
+      "stats": [],
+      "body": "Use once, when a Hero is about to make an attack, before rolling. Roll no dice — the target Enemy is automatically damaged.",
+      "flavour": "",
+      "tags": [
+        "relic"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Guaranteed one damage — best saved for the Boss (bypasses Tough entirely)."
+    },
+    {
+      "id": "rel-parabolic",
+      "name": "Parabolic Modulator",
+      "type": "event",
+      "subtitle": "Relic · one use",
+      "stats": [],
+      "body": "Use once, after Enemies have spawned. Select one active or idle objective. Every Enemy visible to that objective does not activate this turn and does not interact with objectives this turn.",
+      "flavour": "",
+      "tags": [
+        "relic"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Mass stun keyed to objective visibility — a whole-wave skip in the right corridor."
+    },
+    {
+      "id": "rel-matrix",
+      "name": "Reality Disruption Matrix",
+      "type": "event",
+      "subtitle": "Relic · one use",
+      "stats": [],
+      "body": "Use once, at the start of a turn. Until end of turn, whenever you would draw a Sector card when spawning Enemies (including Bosses), you may choose the sector instead of drawing.",
+      "flavour": "",
+      "tags": [
+        "relic"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Spawn-control — strongest held for the Boss spawn, placing it in your kill-zone."
+    },
+    {
+      "id": "rel-capacitor",
+      "name": "Arcane Capacitor",
+      "type": "event",
+      "subtitle": "Relic · one use",
+      "stats": [],
+      "body": "Use once, after Enemies have spawned. Either select one inactive objective and make it idle, or select one idle objective and make it active.",
+      "flavour": "",
+      "tags": [
+        "relic"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "One free objective state-step upward — worth 6 or 12 points at scoring, or a loss-condition reprieve. In Horde this is the only way to restore an objective, since Hero repair is Assault-only - and each restored step pays AP at every later Rebuild step."
+    },
+    {
+      "id": "rel-orb",
+      "name": "Translocation Orb",
+      "type": "event",
+      "subtitle": "Relic · one use",
+      "stats": [],
+      "body": "Use once, when a Hero activates. Move that Hero to any unoccupied square on the board, then it activates normally.",
+      "flavour": "",
+      "tags": [
+        "relic"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Free reposition before a full activation — board-wide teleport plus move plus attack."
+    },
+    {
+      "id": "deck-sectors",
+      "name": "Sector Deck",
+      "type": "rule",
+      "subtitle": "Deck composition",
+      "stats": [
+        {
+          "label": "TOTAL",
+          "value": "12"
+        },
+        {
+          "label": "A",
+          "value": "×3"
+        },
+        {
+          "label": "B",
+          "value": "×3"
+        },
+        {
+          "label": "C",
+          "value": "×3"
+        },
+        {
+          "label": "D",
+          "value": "×3"
+        }
+      ],
+      "body": "Flat distribution: 3 copies each of Sector A, B, C and D. Drawn to target enemy spawns; reshuffles when exhausted.",
+      "flavour": "",
+      "tags": [
+        "deck",
+        "sector"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Even 25% odds per sector, but drawing without replacement means sectors can run dry within a shuffle-cycle — counting spent sector cards gives real information about where the next wave can appear."
+    },
+    {
+      "id": "tw-keepcoming",
+      "name": "They Keep Coming!",
+      "type": "event",
+      "subtitle": "Twist",
+      "stats": [],
+      "body": "After spawning Enemies this turn, draw a Minor Threat card and a Sector card, and spawn those Enemies as well. Then draw another card from the Major Threat deck.",
+      "flavour": "",
+      "tags": [
+        "twist"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Timing: the closing 'draw a card from the Major Threat deck' is the standard chain clause (continue the interrupted Major wave). The bonus Minor+Sector spawn is deferred — it resolves AFTER all normal spawning this turn. Net: Major + Minor + extra Minor."
+    },
+    {
+      "id": "tw-inhuman",
+      "name": "Inhuman Resistance",
+      "type": "event",
+      "subtitle": "Twist",
+      "stats": [],
+      "body": "The Tough value of every Enemy improves by −1 die this turn (attackers subtract 1 additional die). Then draw another card from the Major Threat deck.",
+      "flavour": "",
+      "tags": [
+        "twist"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Stacks with printed Tough — a Meganob at effective −3 shrugs off most profiles."
+    },
+    {
+      "id": "tw-shockwave",
+      "name": "Cataclysmic Shockwave",
+      "type": "event",
+      "subtitle": "Twist",
+      "stats": [],
+      "body": "Subtract 2 from the Move value of every Hero this turn. Then draw another card from the Major Threat deck.",
+      "flavour": "",
+      "tags": [
+        "twist"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "tw-kunnin",
+      "name": "Brutal But Kunnin'",
+      "type": "event",
+      "subtitle": "Twist",
+      "stats": [],
+      "body": "Subtract 2 from the Initiative value of any Boyz, Gretchin or Burna Boyz on the board this turn. Then draw another card from the Major Threat deck.",
+      "flavour": "",
+      "tags": [
+        "twist"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Lower Initiative = earlier activation; the chaff jumps the queue."
+    },
+    {
+      "id": "os-prepare",
+      "name": "Prepare Positions",
+      "type": "event",
+      "subtitle": "Offensive Surge · ×3 identical",
+      "stats": [],
+      "body": "Return all spent Special Action cards to the Heroes that used them. Then draw another card from the Major Threat deck.",
+      "flavour": "",
+      "tags": [
+        "surge"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "All three Offensive Surge cards are this same card. 'Offensive' is from the Blood Ravens' side — this is the hero-beneficial modifier; Twists are the Ork events."
+    },
+    {
+      "id": "ref-playeraid",
+      "name": "Player Reference Card",
+      "type": "rule",
+      "subtitle": "×4 · double-sided",
+      "stats": [],
+      "body": "OBJECTIVES side — Assault: Heroes interact with adjacent objectives. Defence: if the Boss has not spawned, Enemies interact with adjacent objectives. Procedure: ① take the piece's Objectives dice value; ② −1 die if adjacent to one or more adversaries (min 1); ③ roll — any die at Target value affects the objective.\n\nATTACK SEQUENCE side — ① take the weapon's dice; ② reduce by the target's Tough (min 1); ③ if the weapon has Knockback, move the adversary back — if impossible, +1 die; ④ roll — any die at the weapon's Target value damages the adversary.",
+      "flavour": "",
+      "tags": [
+        "reference",
+        "player-aid"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "One per player. Confirms the §4/§7 procedures in the rules reference with no discrepancies. Template model for homebrew quick-reference cards — a double-sided behaviour-script card would suit this format."
+    },
+    {
+      "id": "horde-mire",
+      "name": "Mire of Bodies",
+      "type": "event",
+      "subtitle": "Horde Escalating Threat · turn 4+",
+      "stats": [],
+      "body": "From the end of turn 4 onwards: reduce the Move value of all Heroes by 1 for the rest of the game.",
+      "flavour": "",
+      "tags": [
+        "horde",
+        "escalation"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Escalations stack — all four are in play by turn 16."
+    },
+    {
+      "id": "horde-savage",
+      "name": "Savage Destruction",
+      "type": "event",
+      "subtitle": "Horde Escalating Threat · turn 8+",
+      "stats": [],
+      "body": "From the end of turn 8 onwards: each time an Enemy interacts with an objective, re-roll one of the dice that failed to meet the Target value.",
+      "flavour": "",
+      "tags": [
+        "horde",
+        "escalation"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "horde-endless",
+      "name": "Endless Waves",
+      "type": "event",
+      "subtitle": "Horde Escalating Threat · turn 12+",
+      "stats": [],
+      "body": "From the end of turn 12 onwards: when spawning Enemies, in Step 2, draw 2 Minor Threat cards instead of 1.",
+      "flavour": "",
+      "tags": [
+        "horde",
+        "escalation"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Confirms the two-step spawn structure: Step 1 Major, Step 2 Minor — this doubles the Minor wave."
+    },
+    {
+      "id": "horde-waaagh",
+      "name": "WAAAGH!",
+      "type": "event",
+      "subtitle": "Horde Escalating Threat · turn 16+",
+      "stats": [],
+      "body": "From the end of turn 16 onwards: each time an Enemy attacks, re-roll one of the dice that failed to meet the Target value.",
+      "flavour": "",
+      "tags": [
+        "horde",
+        "escalation"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "The soft cap on a Horde run — universal attack re-rolls plus everything below it."
+    },
+    {
+      "id": "horde-rebuild",
+      "name": "Horde Rebuild Step",
+      "type": "rule",
+      "subtitle": "Reference card",
+      "stats": [
+        {
+          "label": "RECOVER",
+          "value": "1 AP"
+        },
+        {
+          "label": "VAULT",
+          "value": "2 AP"
+        },
+        {
+          "label": "DEFENCE",
+          "value": "1/2/3 AP"
+        }
+      ],
+      "body": "Return all spent Special Action cards to the Heroes that used them. The players' team then earns 1 Acquisition Point (AP) per idle objective and 2 AP per active objective, spent immediately, with unused AP saved for later Rebuild steps.\nRecover (1 AP): one Hero regains 1 wound (can make a Hero no longer Injured).\nUnlock Vault (2 AP): the players gain 1 Relic of their choice not yet gained this game.\nDefence Systems (1/2/3 AP): destroy one Enemy (excluding Bosses) adjacent to an active or idle objective; costs 1 AP the first time and +1 per successive use in that step, to a maximum of 3 AP.",
+      "flavour": "",
+      "tags": [
+        "horde",
+        "reference"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Verified against p35. AP = Acquisition Points, a team pool, not per Hero. Rebuild and Threat Escalation run at the end of EVERY four turns; only turns 4/8/12/16 also raise the difficulty level, so turns 20+ get AP, a boss-spawn attempt and a reshuffle but no new escalation card. All four objectives start active (p16), so the first Rebuild pays the maximum 8 AP. Heroes cannot repair objectives in Horde, but Arcane Capacitor restores one step and Parabolic Modulator shields for a turn - so Unlock Vault can be reinvested into the AP economy."
+    },
+    {
+      "id": "a-maj-1",
+      "name": "Alpha Major 1",
+      "type": "event",
+      "subtitle": "Major Threat · Alpha",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 3 Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "a-maj-2",
+      "name": "Alpha Major 2",
+      "type": "event",
+      "subtitle": "Major Threat · Alpha",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 3 Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Alpha Major 1"
+    },
+    {
+      "id": "a-maj-3",
+      "name": "Alpha Major 3",
+      "type": "event",
+      "subtitle": "Major Threat · Alpha",
+      "stats": [],
+      "body": "Spawn: 2 Meganobz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "a-maj-4",
+      "name": "Alpha Major 4",
+      "type": "event",
+      "subtitle": "Major Threat · Alpha",
+      "stats": [],
+      "body": "Spawn: 2 Meganobz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Alpha Major 3"
+    },
+    {
+      "id": "a-maj-5",
+      "name": "Alpha Major 5",
+      "type": "event",
+      "subtitle": "Major Threat · Alpha",
+      "stats": [],
+      "body": "Spawn (top first): 1 Meganob, then 2 Nobz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "a-maj-6",
+      "name": "Alpha Major 6",
+      "type": "event",
+      "subtitle": "Major Threat · Alpha",
+      "stats": [],
+      "body": "Spawn (top first): 1 Meganob, then 2 Nobz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Alpha Major 5"
+    },
+    {
+      "id": "a-maj-7",
+      "name": "Alpha Major 7",
+      "type": "event",
+      "subtitle": "Major Threat · Alpha",
+      "stats": [],
+      "body": "Spawn (top first): 2 Nobz, then 2 Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "a-maj-8",
+      "name": "Alpha Major 8",
+      "type": "event",
+      "subtitle": "Major Threat · Alpha",
+      "stats": [],
+      "body": "Spawn: 4 Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": ""
+    },
+    {
+      "id": "a-min-1",
+      "name": "Alpha Minor 1",
+      "type": "event",
+      "subtitle": "Minor Threat · Alpha",
+      "stats": [],
+      "body": "Spawn: 2 Nobz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "a-min-2",
+      "name": "Alpha Minor 2",
+      "type": "event",
+      "subtitle": "Minor Threat · Alpha",
+      "stats": [],
+      "body": "Spawn: 2 Nobz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Alpha Minor 1"
+    },
+    {
+      "id": "a-min-3",
+      "name": "Alpha Minor 3",
+      "type": "event",
+      "subtitle": "Minor Threat · Alpha",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 1 Boy.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "a-min-4",
+      "name": "Alpha Minor 4",
+      "type": "event",
+      "subtitle": "Minor Threat · Alpha",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 1 Boy.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Alpha Minor 3"
+    },
+    {
+      "id": "a-min-5",
+      "name": "Alpha Minor 5",
+      "type": "event",
+      "subtitle": "Minor Threat · Alpha",
+      "stats": [],
+      "body": "Spawn: 2 Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×3 copies in deck"
+    },
+    {
+      "id": "a-min-6",
+      "name": "Alpha Minor 6",
+      "type": "event",
+      "subtitle": "Minor Threat · Alpha",
+      "stats": [],
+      "body": "Spawn: 2 Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Alpha Minor 5"
+    },
+    {
+      "id": "a-min-7",
+      "name": "Alpha Minor 7",
+      "type": "event",
+      "subtitle": "Minor Threat · Alpha",
+      "stats": [],
+      "body": "Spawn: 2 Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Alpha Minor 5"
+    },
+    {
+      "id": "a-min-8",
+      "name": "Alpha Minor 8",
+      "type": "event",
+      "subtitle": "Minor Threat · Alpha",
+      "stats": [],
+      "body": "Spawn (top first): 1 Meganob, then 1 Boy.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "alpha"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "The Minor deck's one heavyweight card"
+    },
+    {
+      "id": "b-maj-1",
+      "name": "Beta Major 1",
+      "type": "event",
+      "subtitle": "Major Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 2 Kommandos, then 2 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "b-maj-2",
+      "name": "Beta Major 2",
+      "type": "event",
+      "subtitle": "Major Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 2 Kommandos, then 2 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Beta Major 1"
+    },
+    {
+      "id": "b-maj-3",
+      "name": "Beta Major 3",
+      "type": "event",
+      "subtitle": "Major Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Kommando, then 3 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "b-maj-4",
+      "name": "Beta Major 4",
+      "type": "event",
+      "subtitle": "Major Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Kommando, then 3 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Beta Major 3"
+    },
+    {
+      "id": "b-maj-5",
+      "name": "Beta Major 5",
+      "type": "event",
+      "subtitle": "Major Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 2 Kommandos.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "b-maj-6",
+      "name": "Beta Major 6",
+      "type": "event",
+      "subtitle": "Major Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 2 Kommandos.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Beta Major 5"
+    },
+    {
+      "id": "b-maj-7",
+      "name": "Beta Major 7",
+      "type": "event",
+      "subtitle": "Major Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 1 Kommando, then 3 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "b-maj-8",
+      "name": "Beta Major 8",
+      "type": "event",
+      "subtitle": "Major Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 1 Kommando, then 3 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Beta Major 7"
+    },
+    {
+      "id": "b-min-1",
+      "name": "Beta Minor 1",
+      "type": "event",
+      "subtitle": "Minor Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 1 Kommando.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "b-min-2",
+      "name": "Beta Minor 2",
+      "type": "event",
+      "subtitle": "Minor Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 1 Kommando.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Beta Minor 1"
+    },
+    {
+      "id": "b-min-3",
+      "name": "Beta Minor 3",
+      "type": "event",
+      "subtitle": "Minor Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Kommando, then 1 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "b-min-4",
+      "name": "Beta Minor 4",
+      "type": "event",
+      "subtitle": "Minor Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Kommando, then 1 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Beta Minor 3"
+    },
+    {
+      "id": "b-min-5",
+      "name": "Beta Minor 5",
+      "type": "event",
+      "subtitle": "Minor Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 1 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "b-min-6",
+      "name": "Beta Minor 6",
+      "type": "event",
+      "subtitle": "Minor Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 1 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Beta Minor 5"
+    },
+    {
+      "id": "b-min-7",
+      "name": "Beta Minor 7",
+      "type": "event",
+      "subtitle": "Minor Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 2 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "b-min-8",
+      "name": "Beta Minor 8",
+      "type": "event",
+      "subtitle": "Minor Threat · Beta",
+      "stats": [],
+      "body": "Spawn (top first): 1 Mek, then 2 Gretchin.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "beta"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Beta Minor 7"
+    },
+    {
+      "id": "g-maj-1",
+      "name": "Gamma Major 1",
+      "type": "event",
+      "subtitle": "Major Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 1 Burna Boy, then 1 Loota.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "g-maj-2",
+      "name": "Gamma Major 2",
+      "type": "event",
+      "subtitle": "Major Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 1 Burna Boy, then 1 Loota.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Gamma Major 1"
+    },
+    {
+      "id": "g-maj-3",
+      "name": "Gamma Major 3",
+      "type": "event",
+      "subtitle": "Major Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 2 Burna Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "g-maj-4",
+      "name": "Gamma Major 4",
+      "type": "event",
+      "subtitle": "Major Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 2 Burna Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Gamma Major 3"
+    },
+    {
+      "id": "g-maj-5",
+      "name": "Gamma Major 5",
+      "type": "event",
+      "subtitle": "Major Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Burna Boy, then 2 Lootas.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "g-maj-6",
+      "name": "Gamma Major 6",
+      "type": "event",
+      "subtitle": "Major Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Burna Boy, then 2 Lootas.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Gamma Major 5"
+    },
+    {
+      "id": "g-maj-7",
+      "name": "Gamma Major 7",
+      "type": "event",
+      "subtitle": "Major Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 2 Lootas.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "×2 copies in deck"
+    },
+    {
+      "id": "g-maj-8",
+      "name": "Gamma Major 8",
+      "type": "event",
+      "subtitle": "Major Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 2 Lootas.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "major",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Duplicate of Gamma Major 7"
+    },
+    {
+      "id": "g-min-1",
+      "name": "Gamma Minor 1",
+      "type": "event",
+      "subtitle": "Minor Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 1 Burna Boy.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Composition set confirmed against the physical deck"
+    },
+    {
+      "id": "g-min-2",
+      "name": "Gamma Minor 2",
+      "type": "event",
+      "subtitle": "Minor Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 2 Burna Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Composition set confirmed against the physical deck"
+    },
+    {
+      "id": "g-min-3",
+      "name": "Gamma Minor 3",
+      "type": "event",
+      "subtitle": "Minor Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 2 Burna Boyz.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Composition set confirmed against the physical deck"
+    },
+    {
+      "id": "g-min-4",
+      "name": "Gamma Minor 4",
+      "type": "event",
+      "subtitle": "Minor Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 2 Nobz, then 1 Burna Boy.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Composition set confirmed against the physical deck"
+    },
+    {
+      "id": "g-min-5",
+      "name": "Gamma Minor 5",
+      "type": "event",
+      "subtitle": "Minor Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 2 Nobz, then 1 Loota.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Composition set confirmed against the physical deck"
+    },
+    {
+      "id": "g-min-6",
+      "name": "Gamma Minor 6",
+      "type": "event",
+      "subtitle": "Minor Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 2 Lootas.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Composition set confirmed against the physical deck"
+    },
+    {
+      "id": "g-min-7",
+      "name": "Gamma Minor 7",
+      "type": "event",
+      "subtitle": "Minor Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 2 Lootas.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Composition set confirmed against the physical deck"
+    },
+    {
+      "id": "g-min-8",
+      "name": "Gamma Minor 8",
+      "type": "event",
+      "subtitle": "Minor Threat · Gamma",
+      "stats": [],
+      "body": "Spawn (top first): 1 Nob, then 1 Loota.",
+      "flavour": "",
+      "tags": [
+        "threat",
+        "minor",
+        "gamma"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Composition set confirmed against the physical deck"
+    },
+    {
+      "id": "tokens-supply",
+      "name": "Enemy Token Supplies",
+      "type": "rule",
+      "subtitle": "Component limits",
+      "stats": [
+        {
+          "label": "BOYZ",
+          "value": "12"
+        },
+        {
+          "label": "NOBZ (A)",
+          "value": "8"
+        },
+        {
+          "label": "MEGANOBZ",
+          "value": "5"
+        },
+        {
+          "label": "KOMMANDO",
+          "value": "8"
+        },
+        {
+          "label": "GRETCHIN",
+          "value": "15"
+        },
+        {
+          "label": "MEK",
+          "value": "8"
+        },
+        {
+          "label": "BURNA",
+          "value": "8"
+        },
+        {
+          "label": "NOBZ (G)",
+          "value": "8"
+        },
+        {
+          "label": "LOOTAS",
+          "value": "9"
+        }
+      ],
+      "body": "Tokens per enemy type (both punchboard batches counted). If a spawn calls for a type with no tokens left in supply (all on the board), that spawn does not happen — the supply is a hard cap.\n\nBosses: 3 large tokens (Weirdboy, Warboss, Big Mek), shared across warbands.",
+      "flavour": "",
+      "tags": [
+        "reference",
+        "components"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "The binding cap in practice is Alpha Meganobz: decks can demand up to 7 across a Defence cycle against a supply of 5. Destroyed enemies return to supply, so killing elites recycles them into future waves. Owner-confirmed by manual count. Alpha and Gamma share a punchboard and both total 25 (composition differs slightly); Beta is on its own board and totals 31, the extra six being Gretchin at 15. Consequence: the supply cap is a real constraint for Alpha and Gamma - notably Meganobz 5 against a possible demand of 7 - but rarely bites for Beta, so Beta waves land as printed."
+    },
+    {
+      "id": "board-sides",
+      "name": "Game Board",
+      "type": "rule",
+      "subtitle": "Setup choice · double-sided · 13×9",
+      "stats": [],
+      "body": "The board is 13×9 squares, double-sided; the side is chosen at setup and is independent of mode, warband and difficulty.\n\nSide I (recommended first battle): sectors A-1..5, B-1..5, C-1..4, D-1..4 (18 deployment squares).\nSide II: sectors A-1..4, B-1..4, C-1..5, D-1..4 (17 deployment squares).\n\nBoard anatomy: barriers partition the deck into compartments. Each barrier is a mix of wall squares (impassable) and hazard-striped doorway lines (passable, but blocking visibility across them). Sector capacities differ per side, changing spawn-overflow behaviour.",
+      "flavour": "",
+      "tags": [
+        "reference",
+        "board"
+      ],
+      "variantOf": "",
+      "isVariant": false,
+      "notes": "Deployment (spawn) squares owner-confirmed: Side I has 18, Side II has 17. Square-accurate wall and doorway geometry is still not digitised (parked) - that is a separate question from the numbered spawn squares, which are settled."
+    }
+  ]
+}
