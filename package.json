@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build": "npm run build:web",
+    "build:azure": "npm run build:web",
     "build:web": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
