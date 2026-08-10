@@ -2,7 +2,31 @@
 
 ## Unreleased
 
+- Moved setup-screen mission start (`++ COMMENCE ASSAULT ++` / `++ COMMENCE HORDE ++`) into a sticky bottom footer in the `web/` app to match the guided in-mission next-button pattern.
+- Expanded setup Difficulty card copy to spell out heal, twists, and surges instead of abbreviated shorthand.
+- Standardized setup copy capitalization: title-case panel labels (including `Strike Squad`), `heal all` formatting for Easy, and all-caps tactical metadata tag `SPECIAL` on hero cards.
+- Prevented `END TURN` on Assault when the deck is cleansed; the footer primary action now switches to `++ BEGIN DEFENCE ++` in that state.
+
+- Added `delta` (Armageddon Mob) as a selectable hardcoded warband in the `web/` migration app, with Major/Minor threat decks mapped from the provided Delta deck specification.
+- Introduced per-warband hostile supply overrides (without stat changes): when `delta` is selected, supply caps are now `Boy 20`, `Gretchin 10`, and `Nob 4`, while all combat stats/abilities remain tied to existing core enemy cards.
+- Updated warband/supply wiring so spawn enforcement, setup-wave seeding, Activate enemy counters, and `Hostiles on deck` all respect effective per-warband supply caps instead of only global baseline supply values.
+
 - Improved first-play parity polish in the `web/` migration app:
+  - Codified relic use windows in the `Relics` tray with per-relic timing guidance and step-appropriate controls (`Spawn`, `Activate`, and `Objectives`), including objective-target selection for `Parabolic Modulator` and hero-target selection for `Superhuman Regenics`.
+  - Added tabletop guidance logs for relics whose effects remain physical/manual to resolve (`Phase Alterator`, `Translocation Orb`, `Reality Disruption Matrix`, and `Parabolic Modulator` visibility targeting).
+  - Implemented `Arcane Capacitor` effect handling in the `Relics` tray: during `Spawn` (after wave resolution) in `Defence`, it now lets you choose one eligible objective and apply the relic effect directly (`inactive -> idle` or `idle -> active`) while expending the relic.
+  - `Arcane Capacitor` discharge is now non-undoable to prevent repeated objective upgrades via `undo expend`.
+  - Hid `Hostile doctrine` during `Objectives` to keep that step focused on vault state and objective tests.
+  - Removed the `Vox Log` panel across all steps to reduce non-essential on-screen noise.
+  - Removed duplicated objective instruction copy from the Objectives card; the step guidance now appears once.
+  - Moved `abort mission` from the footer to the mission header to reduce accidental taps beside `Next`/`End Turn`.
+  - `Relics` now remains visible during `Spawn` so spawn-timed relic effects can be used without leaving the step.
+  - On mobile during `Activate`, `Vox Log` and `Hostiles on deck` are now hidden to keep the step focused on activation handling.
+  - Added quick controls to collapsed `Activate` rows so you can still adjust Hero/Boss wounds and hostile counts (`+/-`) after marking acted.
+  - Relaxed collapsed `Activate` row spacing and action sizing to reduce the squashed look on compact layouts.
+  - Tightened collapsed `Activate` summaries so special-action Tough adjustments apply only to the acted card itself; other cards no longer get projected Tough changes.
+  - `Activate` rows now use a marked-state accordion: once marked acted, cards collapse to a compact summary with name, `TOUGH`, and wound tracking while unmarked cards retain full stats/ability/action details and controls.
+  - Focused step layouts now hide non-essential reference panels (`Vox Log`, `Strike Squad`, `Hostiles on deck`, `Relics`, and `Hostile doctrine`) during `Spawn` and `Action Cards`, so those steps keep attention on immediate card/wave decisions.
   - Action cards and Activate rows now show each Hero Special Action's actual effect text (not just ready/unavailable), while still showing Battle Scar/spent lockouts.
   - Reduced `abort mission` prominence: moved `Next` back into the primary center footer position and restyled abort as a smaller low-emphasis action.
   - Added an `abort mission` footer action with confirmation to exit mid-run and return directly to the setup/home screen.

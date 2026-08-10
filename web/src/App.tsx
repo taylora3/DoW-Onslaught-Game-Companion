@@ -26,6 +26,8 @@ import {
   behaviourText,
   objectiveDiceText,
   statLine,
+  getEnemySupplyForWarband,
+  getWarbandEnemyTypes,
   type DifficultyKey,
   type SideKey,
   type WarbandKey,
@@ -158,6 +160,15 @@ function actionEffectText(heroId: string, chosen: string | undefined, moveValue:
   return null;
 }
 
+function toughLevel(tough: string): number {
+  const m = tough.match(/\d+/);
+  return m ? Number.parseInt(m[0], 10) : 0;
+}
+
+function formatTough(level: number): string {
+  return level > 0 ? `-${level}` : "-";
+}
+
 function createGameFromSetup(setup: SetupState): RunnerState {
   const major = DECKS[setup.warband].major.map((list, i) => ({ k: "spawn", i, list: list.map(([t, n]) => [t, n] as [string, number]) }));
   const minor = DECKS[setup.warband].minor.map((list, i) => ({ k: "spawn", i, list: list.map(([t, n]) => [t, n] as [string, number]) }));
@@ -215,7 +226,7 @@ function createGameFromSetup(setup: SetupState): RunnerState {
       const skipped: string[] = [];
       card.list.forEach(([type, n]) => {
         for (let i = 0; i < n; i += 1) {
-          if (countOnBoard(g.board, type) >= ENEMIES[type as keyof typeof ENEMIES].supply) {
+          if (countOnBoard(g.board, type) >= getEnemySupplyForWarband(type, setup.warband)) {
             skipped.push(ENEMIES[type as keyof typeof ENEMIES].name);
             continue;
           }
@@ -241,6 +252,16 @@ export function App() {
   const [game, setGame] = useState<RunnerState | null>(null);
   const [log, setLog] = useState<string[]>([]);
   const hordeBest = Number(localStorage.getItem("onslaught-horde-best") || 0);
+  const activeWarband = game?.warband ?? setup.warband;
+
+  const enemiesForSupplyCaps = useMemo(() => {
+    return Object.fromEntries(
+      Object.entries(ENEMIES).map(([type, enemy]) => [
+        type,
+        { name: enemy.name, supply: getEnemySupplyForWarband(type, activeWarband) },
+      ])
+    );
+  }, [activeWarband]);
 
   const summary = useMemo(() => {
     if (!game || game.mode === "horde") {
@@ -277,7 +298,7 @@ export function App() {
     ): Record<string, unknown> => {
       const group = spawnList(state, list, label, {
         sides: SIDES,
-        enemies: ENEMIES,
+        enemies: enemiesForSupplyCaps,
         uid,
         shuffle,
         countOnBoard,
@@ -349,7 +370,7 @@ export function App() {
       return;
     }
     const g = clone(game);
-    const msgs = destroyOne(g, type, { enemies: ENEMIES });
+    const msgs = destroyOne(g, type, { enemies: enemiesForSupplyCaps });
     commit(g, msgs);
   };
 
@@ -359,7 +380,7 @@ export function App() {
     }
     const g = clone(game);
     addOne(g, type, {
-      enemies: ENEMIES,
+      enemies: enemiesForSupplyCaps,
       uid,
       countOnBoard,
     });
@@ -386,6 +407,10 @@ export function App() {
 
   const doAdvanceStep = () => {
     if (!game) {
+      return;
+    }
+    if (game.phase === "assault" && currentStepId(game) === "objectives" && game.board.length === 0) {
+      appendLog(["Deck cleansed. Begin Defence instead of ending the turn."]);
       return;
     }
     if (game.relicPending) {
@@ -469,7 +494,7 @@ export function App() {
     commit(g, [`Relic recovered - ${names.join("; ")}.`]);
   };
 
-  const doUseRelic = (id: string) => {
+  const doUseRelic = (id: string, detail?: string) => {
     if (!game) {
       return;
     }
@@ -478,11 +503,89 @@ export function App() {
       return;
     }
     g.usedRelics = [...g.usedRelics, id];
-    commit(g, [`Relic expended - ${RELICS.find(r => r.id === id)?.name ?? id}.`]);
+    const entries = [`Relic expended - ${RELICS.find(r => r.id === id)?.name ?? id}.`];
+    if (detail) {
+      entries.push(detail);
+    }
+    commit(g, entries);
+  };
+
+  const doUseArcaneCapacitor = (objectiveNumber: number) => {
+    if (!game) {
+      return;
+    }
+    if (currentStepId(game) !== "spawn" || game.phase !== "defence" || !game.lastWave) {
+      appendLog(["Arcane Capacitor may only be used on Spawn after enemies have spawned."]);
+      return;
+    }
+    const g = clone(game);
+    if (!g.relics.includes("capacitor") || g.usedRelics.includes("capacitor")) {
+      return;
+    }
+    const target = g.objectives.find(o => o.n === objectiveNumber);
+    if (!target || (target.state !== "inactive" && target.state !== "idle")) {
+      appendLog([`Arcane Capacitor requires an inactive or idle objective (Objective ${objectiveNumber} is not eligible).`]);
+      return;
+    }
+    g.objectives = applyObjectiveStep(g.objectives, objectiveNumber, "defence", +1);
+    g.usedRelics = [...g.usedRelics, "capacitor"];
+    const nextState = g.objectives.find(o => o.n === objectiveNumber)?.state ?? target.state;
+    commit(g, [`Arcane Capacitor discharged - Objective ${objectiveNumber}: ${target.state.toUpperCase()} -> ${nextState.toUpperCase()}.`]);
+  };
+
+  const doUseParabolicModulator = (objectiveNumber: number) => {
+    if (!game) {
+      return;
+    }
+    if (currentStepId(game) !== "spawn" || game.phase !== "defence" || !game.lastWave) {
+      appendLog(["Parabolic Modulator may only be used on Spawn after enemies have spawned."]);
+      return;
+    }
+    const g = clone(game);
+    if (!g.relics.includes("modulator") || g.usedRelics.includes("modulator")) {
+      return;
+    }
+    const target = g.objectives.find(o => o.n === objectiveNumber);
+    if (!target || (target.state !== "active" && target.state !== "idle")) {
+      appendLog([`Parabolic Modulator requires an active or idle objective (Objective ${objectiveNumber} is not eligible).`]);
+      return;
+    }
+    g.usedRelics = [...g.usedRelics, "modulator"];
+    commit(g, [
+      `Relic expended - Parabolic Modulator.`,
+      `Parabolic Modulator field anchored to Objective ${objectiveNumber} (${target.state.toUpperCase()}) - Enemies visible to that objective do not activate or interact with objectives this turn. Resolve visibility on the tabletop.`
+    ]);
+  };
+
+  const doUseSuperhumanRegenics = (heroId: string) => {
+    if (!game) {
+      return;
+    }
+    if (currentStepId(game) !== "objectives") {
+      appendLog(["Superhuman Regenics is used at end of turn; use it on the Objectives step."]);
+      return;
+    }
+    const g = clone(game);
+    if (!g.relics.includes("regenics") || g.usedRelics.includes("regenics")) {
+      return;
+    }
+    const h = HEROES.find(x => x.id === heroId);
+    const st = g.heroState[heroId];
+    if (!h || !st || !st.injured) {
+      appendLog(["Superhuman Regenics requires an Injured Hero target."]);
+      return;
+    }
+    const msgs = heroWound(g, heroId, -2, { heroes: HEROES });
+    g.usedRelics = [...g.usedRelics, "regenics"];
+    commit(g, [`Relic expended - Superhuman Regenics on ${h.short}.`, ...msgs]);
   };
 
   const doUndoRelic = (id: string) => {
     if (!game) {
+      return;
+    }
+    if (id === "capacitor") {
+      appendLog(["Arcane Capacitor cannot be readied after discharge."]);
       return;
     }
     const g = clone(game);
@@ -506,7 +609,7 @@ export function App() {
 
   if (!game) {
     return (
-      <main className="crt">
+      <main className="crt setupCrt">
           <section className="shell setupShell">
             <header className="titleBlock">
               <p className="lbl">++ cogitator link established ++</p>
@@ -515,12 +618,12 @@ export function App() {
             </header>
 
             <article className="panel cardBlock">
-              <p className="lbl">Mission parameters</p>
+              <p className="lbl">Mission Parameters</p>
               <p className="dim smallText">Configure mission protocol, hostile warband and strike squad.</p>
             </article>
 
             <article className="panel cardBlock">
-              <p className="lbl">Game mode</p>
+              <p className="lbl">Game Mode</p>
               <div className="btnGrid2">
                 <button className={setup.mode === "standard" ? "opt active" : "opt"} onClick={() => setSetup({ ...setup, mode: "standard" })}>
                   <strong>Standard</strong>
@@ -531,11 +634,22 @@ export function App() {
                   <span>Survival · best {hordeBest}</span>
                 </button>
               </div>
+              <div className="difficultyRow">
+                <p className="lbl">Difficulty</p>
+                <div className="btnGridDifficulty">
+                  {(Object.keys(DIFFICULTY) as DifficultyKey[]).map(d => (
+                    <button key={d} className={setup.diff === d ? "opt active" : "opt"} onClick={() => setSetup({ ...setup, diff: d })}>
+                      <strong>{DIFFICULTY[d].label.toUpperCase()}</strong>
+                      <span>heal {DIFFICULTY[d].regain === "All" ? "all" : DIFFICULTY[d].regain} · twists {DIFFICULTY[d].twists} · surges {DIFFICULTY[d].surges}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </article>
 
             <div className="setupGrid">
               <article className="panel cardBlock">
-                <p className="lbl">Deck configuration</p>
+                <p className="lbl">Deck Configuration</p>
                 <div className="stackCol">
                   {(Object.keys(SIDES) as SideKey[]).map(sideKey => (
                     <button key={sideKey} className={setup.side === sideKey ? "opt active" : "opt"} onClick={() => setSetup({ ...setup, side: sideKey })}>
@@ -547,38 +661,28 @@ export function App() {
               </article>
 
               <article className="panel cardBlock">
-                <p className="lbl">Hostile warband</p>
+                <p className="lbl">Hostile Warband</p>
                 <div className="stackCol">
-                  {(["alpha", "beta", "gamma"] as WarbandKey[]).map(w => (
+                  {(Object.keys(DECKS) as WarbandKey[]).map(w => (
                     <button key={w} className={setup.warband === w ? "opt active" : "opt"} onClick={() => setSetup({ ...setup, warband: w })}>
                       <strong>{w.toUpperCase()}</strong>
-                      <span>{w === "alpha" ? "Boyz · Nobz · Meganobz — elite spikes" : w === "beta" ? "Gretchin · Kommandos · Meks — objective rush" : "Burna Boyz · Lootas · Nobz — heavy firepower"}</span>
+                      <span>{w === "alpha" ? "Boyz · Nobz · Meganobz" : w === "beta" ? "Gretchin · Kommandos · Meks" : w === "gamma" ? "Burna Boyz · Lootas · Nobz" : "Boyz · Gretchin · Nobz"}</span>
                     </button>
                   ))}
                 </div>
               </article>
 
-              <article className="panel cardBlock">
-                <p className="lbl">Threat grade</p>
-                <div className="btnGrid2">
-                  {(Object.keys(DIFFICULTY) as DifficultyKey[]).map(d => (
-                    <button key={d} className={setup.diff === d ? "opt active" : "opt"} onClick={() => setSetup({ ...setup, diff: d })}>
-                      <strong>{DIFFICULTY[d].label.toUpperCase()}</strong>
-                      <span>regain {DIFFICULTY[d].regain} · {DIFFICULTY[d].twists}T {DIFFICULTY[d].surges}S</span>
-                    </button>
-                  ))}
-                </div>
-              </article>
-
-              <article className="panel cardBlock">
-                <p className="lbl">Strike squad — {setup.picked.length}/4</p>
-                <div className="stackCol">
+              <article className="panel cardBlock setupStrikeCard">
+                <p className="lbl">Strike Squad — {setup.picked.length}/4</p>
+                <div className="heroPickGrid">
                   {HEROES.map(h => {
                     const on = setup.picked.includes(h.id);
+                    const stats = CARD_STATS.hero[h.id]?.healthy;
+                    const obj = OBJECTIVE_STATS.hero[h.id]?.healthy;
                     return (
                       <button
                         key={h.id}
-                        className={on ? "opt active" : "opt"}
+                        className={on ? "opt heroPickOpt active" : "opt heroPickOpt"}
                         onClick={() => {
                           if (on) {
                             setSetup({ ...setup, picked: setup.picked.filter(id => id !== h.id) });
@@ -588,7 +692,13 @@ export function App() {
                         }}
                       >
                         <strong>{h.name.toUpperCase()}</strong>
-                        <span>{h.role} · init {h.init} · {h.wounds} wounds · {SPECIALS[h.id]}</span>
+                        <span className="heroInitBadge">INIT {h.init}</span>
+                        <span className="heroMeta">
+                          <span className="heroRole">{h.role}</span>
+                        </span>
+                        {stats && <span className="heroCoreStats">{statLine(stats)}</span>}
+                        <span className="heroAuxStats">OBJ {objectiveDiceText(obj ?? "—")}</span>
+                        <span className="heroSpecial">SPECIAL: {SPECIALS[h.id]}</span>
                       </button>
                     );
                   })}
@@ -596,10 +706,12 @@ export function App() {
               </article>
             </div>
 
+          </section>
+          <footer className="bottomBar setupBottomBar">
             <button className="btnKey major" disabled={setup.picked.length !== 4} onClick={startMission}>
               {setup.mode === "horde" ? "++ COMMENCE HORDE ++" : "++ COMMENCE ASSAULT ++"}
             </button>
-          </section>
+          </footer>
       </main>
     );
   }
@@ -608,6 +720,7 @@ export function App() {
   const stepList = STEPS[game.phase];
   const bossTimer = game.mode === "horde" ? "-" : game.majorDeck.filter(c => c.k === "spawn").length;
   const spawnPending = step === "spawn" && !game.lastWave && !game.bossSpawned;
+  const assaultDeckCleansed = game.phase === "assault" && step === "objectives" && game.board.length === 0;
 
   const goStep = (index: number) => {
     if (spawnPending && index > game.step) {
@@ -721,13 +834,30 @@ export function App() {
   const waveGroups = game.lastWave?.groups ?? [];
   const setupWaveGroups = game.setupWave?.groups ?? [];
   const ownedRelics = game.relics;
+  const capacitorEligibleObjectives = game.objectives.filter(o => o.state === "inactive" || o.state === "idle");
+  const modulatorEligibleObjectives = game.objectives.filter(o => o.state === "active" || o.state === "idle");
+  const onSpawnStep = step === "spawn";
+  const onActivateStep = step === "activate";
+  const onObjectivesStep = step === "objectives";
+  const onDefenceSpawnStep = onSpawnStep && game.phase === "defence";
+  const capacitorCanUseNow = onDefenceSpawnStep && Boolean(game.lastWave);
+  const matrixCanUseNow = onDefenceSpawnStep && !game.lastWave && !game.bossSpawned;
+  const regenicsTargets = game.heroes
+    .map(id => {
+      const h = HEROES.find(x => x.id === id);
+      const st = game.heroState[id];
+      return h && st?.injured ? { id, short: h.short } : null;
+    })
+    .filter(Boolean) as Array<{ id: string; short: string }>;
+  const focusedStep = step === "spawn" || step === "cards";
+  const showSideRail = !focusedStep || step === "cards";
   const objectiveInstruction = game.phase === "assault"
     ? "Every battle-brother adjacent to a stasis vault rolls its Objectives dice - minus one die if adjacent to a hostile (min 1). Any success restores power."
     : game.bossSpawned
       ? "The boss walks - hostiles no longer interact with the vaults."
       : "Every hostile adjacent to an active or idle vault rolls its Objectives dice - minus one die if adjacent to a battle-brother (min 1). Any success degrades it one level. Once per vault per turn. A hostile that destroys a vault is consumed in the blast.";
-  return (
-      <main className="crt">
+    return (
+      <main className={`crt step-${step}`}>
         <header className="missionTop">
           <div className="missionTopInner panel">
             <div className="topLeft">
@@ -749,6 +879,7 @@ export function App() {
             <div className="sigilBadge">
               <Sigil />
             </div>
+            <button className="btn abortBtn abortHeaderBtn" onClick={abortMission}>abort mission</button>
           </div>
           <div className="stepStrip">
             {stepList.map((st, i) => (
@@ -941,6 +1072,20 @@ export function App() {
                     const actionText = c.kind === "hero" && cardStat
                       ? actionEffectText(c.id, selectedCard, cardStat.move, Boolean(specialSpent), Boolean(hst?.injured))
                       : null;
+                    const ownDefensiveStance = Boolean(
+                      c.kind === "hero" && hero && hero.type === "bgveteran" && selectedCard === "special" && !specialSpent && !hst?.injured
+                    );
+                    const compactToughText = (() => {
+                      if (!cardStat) {
+                        return null;
+                      }
+                      let level = toughLevel(cardStat.tough);
+                      if (ownDefensiveStance) {
+                        level += 1;
+                      }
+                      return `TOUGH ${formatTough(level)}`;
+                    })();
+                    const enemySupply = c.kind === "enemy" ? getEnemySupplyForWarband(c.id, game.warband) : undefined;
                     return (
                       <div key={c.key} className={rowClass}>
                         <div className="actRowHead">
@@ -962,18 +1107,65 @@ export function App() {
                           {c.kind === "hero" && c.injured && <span className="injuryBadge">INJURED</span>}
                           {c.kind === "hero" && <span className={hst?.injured ? "woundTag red" : "woundTag"}>{left}/{hero?.wounds}</span>}
                         </div>
-                        {cardStat && <p className="statLine">{statLine(cardStat)}</p>}
-                        {actionText && <p className="actionCardLine">{actionText}</p>}
-                        {cardStat?.ability && <p className="abilityLine">▸ {cardStat.ability}</p>}
-                        {c.kind === "enemy" && <button className="btn ghost terminateBtn" onClick={() => doDestroyOne(c.id)}>terminate 1</button>}
-                        {c.kind === "boss" && game.boss && (
-                          <div className="pipsRow">
-                            <Pips n={game.boss.wounds} left={game.boss.wounds - game.boss.damage} tone="red" />
-                            <span className="rowActions">
-                              <button className="btn" onClick={() => doBossWound(1)}>damage</button>
-                              <button className="btn" onClick={() => doBossWound(-1)}>undo</button>
-                            </span>
+                        {done ? (
+                          <div className="actedSummary">
+                            {compactToughText && <span className="actedTag">{compactToughText}</span>}
+                            {ownDefensiveStance && <span className="actedTag">DEFENSIVE STANCE ACTIVE</span>}
+                            {c.kind === "hero" && hero && hst && (
+                              <>
+                                <span className={hst.injured ? "woundTag red" : "woundTag"}>{left}/{hero.wounds}</span>
+                                <Pips n={hero.wounds} left={left} tone={hst.injured ? "red" : "grn"} />
+                                <span className="rowActions actedActions">
+                                  <button className="btn" onClick={() => doHeroWound(c.id, 1)}>+ wound</button>
+                                  <button className="btn" onClick={() => doHeroWound(c.id, -1)}>- wound</button>
+                                </span>
+                              </>
+                            )}
+                            {c.kind === "boss" && game.boss && (
+                              <>
+                                <span className="woundTag red">{game.boss.wounds - game.boss.damage}/{game.boss.wounds}</span>
+                                <Pips n={game.boss.wounds} left={game.boss.wounds - game.boss.damage} tone="red" />
+                                <span className="rowActions actedActions">
+                                  <button className="btn" onClick={() => doBossWound(1)}>+ wound</button>
+                                  <button className="btn" onClick={() => doBossWound(-1)}>- wound</button>
+                                </span>
+                              </>
+                            )}
+                            {c.kind === "enemy" && enemySupply != null && (
+                              <>
+                                <span className="woundTag">{c.count ?? 1}/{enemySupply}</span>
+                                <span className="rowActions actedActions">
+                                  <button className="btn" onClick={() => doAddOne(c.id)}>+ orc</button>
+                                  <button className="btn" onClick={() => doDestroyOne(c.id)}>- orc</button>
+                                </span>
+                              </>
+                            )}
                           </div>
+                        ) : (
+                          <>
+                            {cardStat && <p className="statLine">{statLine(cardStat)}</p>}
+                            {actionText && <p className="actionCardLine">{actionText}</p>}
+                            {cardStat?.ability && <p className="abilityLine">▸ {cardStat.ability}</p>}
+                            {c.kind === "hero" && hero && hst && (
+                              <div className="activateWoundPanel">
+                                <Pips n={hero.wounds} left={hero.wounds - hst.damage} tone={hst.injured ? "red" : "grn"} />
+                                <div className="rowActions sideActions">
+                                  <button className="btn" onClick={() => doHeroWound(c.id, 1)}>take wound</button>
+                                  <button className="btn" onClick={() => doHeroWound(c.id, -1)}>heal</button>
+                                </div>
+                              </div>
+                            )}
+                            {c.kind === "enemy" && <button className="btn ghost terminateBtn" onClick={() => doDestroyOne(c.id)}>terminate 1</button>}
+                            {c.kind === "boss" && game.boss && (
+                              <div className="pipsRow">
+                                <Pips n={game.boss.wounds} left={game.boss.wounds - game.boss.damage} tone="red" />
+                                <span className="rowActions">
+                                  <button className="btn" onClick={() => doBossWound(1)}>damage</button>
+                                  <button className="btn" onClick={() => doBossWound(-1)}>undo</button>
+                                </span>
+                              </div>
+                            )}
+                          </>
                         )}
                       </div>
                     );
@@ -985,7 +1177,6 @@ export function App() {
             {step === "objectives" && (
               <article className="panel cardBlock">
                 <p className="lbl">{game.phase === "assault" ? "Repair" : "Objective State"}</p>
-                <p className="smallText dim">{objectiveInstruction}</p>
                 {(game.mode === "horde" || !game.bossSpawned) && (
                   <div className="objTests">
                     <p className="lbl">Objective Tests</p>
@@ -1037,7 +1228,7 @@ export function App() {
               </article>
             )}
 
-            {game.setupWave && game.turn === 1 && step === "cards" && (
+            {game.setupWave && game.turn === 1 && step === "cards" && !focusedStep && (
               <article className="panel cardBlock">
                 <p className="lbl">Assault Setup Wave</p>
                 <div className="stackCol">
@@ -1056,137 +1247,235 @@ export function App() {
               </article>
             )}
 
-            <article className="panel cardBlock">
-              <p className="lbl">Vox Log</p>
-              <ul className="logList">
-                {log.slice(0, 10).map((entry, i) => <li key={`l-${i}`}>- {entry}</li>)}
-              </ul>
-            </article>
           </section>
 
           <aside className="sideCol">
-            <article className="panel cardBlock">
-              <p className="lbl">Strike Squad</p>
-              <div className="stackCol">
-                {game.heroes.map(id => {
-                  const h = HEROES.find(x => x.id === id);
-                  const st = game.heroState[id];
-                  if (!h || !st) {
-                    return null;
-                  }
-                  return (
-                    <div key={`hs-${id}`} className="heroSideRow">
-                      <div className="heroSideHead">
-                        <span className={st.injured ? "heroSideName red" : "heroSideName"}>
-                          <BloodRavensIcon className="factionMark heroFactionMark" />
-                          <span>{h.short.toUpperCase()}{st.injured ? " · INJURED" : ""}</span>
-                        </span>
-                        <span className={st.injured ? "red" : ""}>{h.wounds - st.damage}/{h.wounds}</span>
-                      </div>
-                      <Pips n={h.wounds} left={h.wounds - st.damage} tone={st.injured ? "red" : "grn"} />
-                      <div className="rowActions sideActions">
-                        <button className="btn" onClick={() => doHeroWound(id, 1)}>take wound</button>
-                        <button className="btn" onClick={() => doHeroWound(id, -1)}>heal</button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </article>
-
-            <article className="panel cardBlock">
-              <p className="lbl">Hostiles on deck</p>
-              <div className="stackCol">
-                {game.boss && (
-                  <div className="rosterRow bossRow">
-                    <div className="rosterHead">
-                      <span className="strong red">{game.boss.name.toUpperCase()}</span>
-                      <span className="lbl red">{game.boss.wounds - game.boss.damage}/{game.boss.wounds}</span>
-                    </div>
-                    <Pips n={game.boss.wounds} left={game.boss.wounds - game.boss.damage} tone="red" />
-                    <span className="rowActions">
-                      <button className="btn" onClick={() => doBossWound(1)}>damage</button>
-                      <button className="btn" onClick={() => doBossWound(-1)}>undo</button>
-                    </span>
-                  </div>
-                )}
-                {(Object.keys(ENEMIES) as string[])
-                  .filter(k => ENEMIES[k].warband === game.warband)
-                  .map(k => {
-                    const v = ENEMIES[k];
-                    const n = countOnBoard(game.board, k);
-                    const full = n >= v.supply;
-                    return (
-                      <div className="rosterRow" key={`e-${k}`}>
-                        <div className="rosterHead">
-                          <span className={n ? "rosterName strong" : "rosterName strong dim"}>
-                            <OrkIcon className="factionMark orkFactionMark" />
-                            <span>{v.name.toUpperCase()}</span>
-                          </span>
-                          <span className={full ? "lbl amb" : "lbl"}>{n}/{v.supply}</span>
-                        </div>
-                        <Pips n={v.supply} left={n} tone={full ? "amb" : "grn"} />
-                        <span className="rowActions">
-                          <button className="btn" disabled={!n} onClick={() => doDestroyOne(k)}>terminate</button>
-                          <button className="btn" onClick={() => doAddOne(k)}>+1</button>
-                        </span>
-                      </div>
-                    );
-                  })}
-              </div>
-            </article>
-
-            <article className="panel cardBlock">
-              <p className="lbl">Relics</p>
-              {ownedRelics.length === 0 ? (
-                <p className="smallText dim">No ready relics.</p>
-              ) : (
+            {showSideRail && (
+              <article className="panel cardBlock strikeSquadPanel">
+                <p className="lbl">Strike Squad</p>
                 <div className="stackCol">
-                  {ownedRelics.map(id => {
-                    const relic = RELICS.find(r => r.id === id);
-                    const used = game.usedRelics.includes(id);
-                    if (!relic) {
+                  {game.heroes.map(id => {
+                    const h = HEROES.find(x => x.id === id);
+                    const st = game.heroState[id];
+                    if (!h || !st) {
                       return null;
                     }
                     return (
-                      <div className={used ? "relicTrayCard used" : "relicTrayCard"} key={`r-${id}`}>
-                        <div className="relicTrayHead">
-                          <strong>{relic.name}</strong>
-                          <span className={used ? "lbl red" : "lbl amb"}>{used ? "EXPENDED" : "READY"}</span>
+                      <div key={`hs-${id}`} className="heroSideRow">
+                        <div className="heroSideHead">
+                          <span className={st.injured ? "heroSideName red" : "heroSideName"}>
+                            <BloodRavensIcon className="factionMark heroFactionMark" />
+                            <span>{h.short.toUpperCase()}{st.injured ? " · INJURED" : ""}</span>
+                          </span>
+                          <span className={st.injured ? "red" : ""}>{h.wounds - st.damage}/{h.wounds}</span>
                         </div>
-                        <p className="smallText dim">{relic.text}</p>
-                        <span className="rowActions">
-                          {used ? (
-                            <button className="btn" onClick={() => doUndoRelic(id)}>undo expend</button>
-                          ) : (
-                            <button className="btn" onClick={() => doUseRelic(id)}>expend relic</button>
-                          )}
-                        </span>
+                        <Pips n={h.wounds} left={h.wounds - st.damage} tone={st.injured ? "red" : "grn"} />
+                        <div className="rowActions sideActions">
+                          <button className="btn" onClick={() => doHeroWound(id, 1)}>take wound</button>
+                          <button className="btn" onClick={() => doHeroWound(id, -1)}>heal</button>
+                        </div>
                       </div>
                     );
                   })}
                 </div>
-              )}
-            </article>
+              </article>
+            )}
 
-            <article className="panel cardBlock">
-              <p className="lbl">Hostile doctrine · {game.phase}</p>
-              <p className="smallText dim">{behaviourText(game)}</p>
-            </article>
+            {showSideRail && (
+              <article className="panel cardBlock hostilesDeckPanel">
+                <p className="lbl">Hostiles on deck</p>
+                <div className="stackCol">
+                  {game.boss && (
+                    <div className="rosterRow bossRow">
+                      <div className="rosterHead">
+                        <span className="strong red">{game.boss.name.toUpperCase()}</span>
+                        <span className="lbl red">{game.boss.wounds - game.boss.damage}/{game.boss.wounds}</span>
+                      </div>
+                      <Pips n={game.boss.wounds} left={game.boss.wounds - game.boss.damage} tone="red" />
+                      <span className="rowActions">
+                        <button className="btn" onClick={() => doBossWound(1)}>damage</button>
+                        <button className="btn" onClick={() => doBossWound(-1)}>undo</button>
+                      </span>
+                    </div>
+                  )}
+                  {getWarbandEnemyTypes(game.warband)
+                    .map(k => {
+                      const v = ENEMIES[k];
+                      const n = countOnBoard(game.board, k);
+                      const supply = getEnemySupplyForWarband(k, game.warband);
+                      const full = n >= supply;
+                      return (
+                        <div className="rosterRow" key={`e-${k}`}>
+                          <div className="rosterHead">
+                            <span className={n ? "rosterName strong" : "rosterName strong dim"}>
+                              <OrkIcon className="factionMark orkFactionMark" />
+                              <span>{v.name.toUpperCase()}</span>
+                            </span>
+                            <span className={full ? "lbl amb" : "lbl"}>{n}/{supply}</span>
+                          </div>
+                          <Pips n={supply} left={n} tone={full ? "amb" : "grn"} />
+                          <span className="rowActions">
+                            <button className="btn" disabled={!n} onClick={() => doDestroyOne(k)}>terminate</button>
+                            <button className="btn" onClick={() => doAddOne(k)}>+1</button>
+                          </span>
+                        </div>
+                      );
+                    })}
+                </div>
+              </article>
+            )}
+
+            {(showSideRail || step === "spawn") && (
+              <article className="panel cardBlock">
+                <p className="lbl">Relics</p>
+                {ownedRelics.length === 0 ? (
+                  <p className="smallText dim">No ready relics.</p>
+                ) : (
+                  <div className="stackCol">
+                    {ownedRelics.map(id => {
+                      const relic = RELICS.find(r => r.id === id);
+                      const used = game.usedRelics.includes(id);
+                      if (!relic) {
+                        return null;
+                      }
+                      const windowText = id === "phase"
+                        ? "Use window: Activate - when a Hero is about to attack (before dice)."
+                        : id === "orb"
+                          ? "Use window: Activate - when a Hero activates."
+                          : id === "capacitor"
+                            ? "Use window: Spawn - after Enemies have spawned."
+                            : id === "regenics"
+                              ? "Use window: End of turn - use on Objectives step."
+                              : id === "matrix"
+                                ? "Use window: Spawn - at the start of turn (before spawning)."
+                                : "Use window: Spawn - after Enemies have spawned.";
+                      return (
+                        <div className={used ? "relicTrayCard used" : "relicTrayCard"} key={`r-${id}`}>
+                          <div className="relicTrayHead">
+                            <strong>{relic.name}</strong>
+                            <span className={used ? "lbl red" : "lbl amb"}>{used ? "EXPENDED" : "READY"}</span>
+                          </div>
+                          <p className="smallText dim">{relic.text}</p>
+                          <p className="smallText dim">{windowText}</p>
+                          {!used && id === "capacitor" && (
+                            <p className="smallText dim">
+                              {capacitorCanUseNow
+                                ? "Pick one objective to advance (inactive -> idle, idle -> active)."
+                                : "Usable on Spawn after enemies spawn."}
+                            </p>
+                          )}
+                          {!used && id === "modulator" && (
+                            <p className="smallText dim">
+                              {capacitorCanUseNow
+                                ? "Pick one active/idle objective to anchor the field this turn."
+                                : "Usable on Spawn after enemies spawn."}
+                            </p>
+                          )}
+                          {!used && id === "matrix" && (
+                            <p className="smallText dim">
+                              {matrixCanUseNow
+                                ? "Use now to manually choose spawn sectors this turn."
+                                : "Use at the start of Spawn before drawing/spawning."}
+                            </p>
+                          )}
+                          <span className="rowActions">
+                            {used ? (
+                              <button className="btn" onClick={() => doUndoRelic(id)}>undo expend</button>
+                            ) : id === "capacitor" ? (
+                              capacitorCanUseNow ? (
+                                capacitorEligibleObjectives.length > 0 ? (
+                                  capacitorEligibleObjectives.map(obj => (
+                                    <button key={`cap-${obj.n}`} className="btn" onClick={() => doUseArcaneCapacitor(obj.n)}>
+                                      objective {obj.n}: {obj.state} {" -> "} {obj.state === "inactive" ? "idle" : "active"}
+                                    </button>
+                                  ))
+                                ) : (
+                                  <button className="btn" disabled>no eligible objective</button>
+                                )
+                              ) : (
+                                <button className="btn" disabled>await spawn resolution</button>
+                              )
+                            ) : id === "modulator" ? (
+                              capacitorCanUseNow ? (
+                                modulatorEligibleObjectives.length > 0 ? (
+                                  modulatorEligibleObjectives.map(obj => (
+                                    <button key={`mod-${obj.n}`} className="btn" onClick={() => doUseParabolicModulator(obj.n)}>
+                                      objective {obj.n}: {obj.state} anchor field
+                                    </button>
+                                  ))
+                                ) : (
+                                  <button className="btn" disabled>no eligible objective</button>
+                                )
+                              ) : (
+                                <button className="btn" disabled>await spawn resolution</button>
+                              )
+                            ) : id === "regenics" ? (
+                              onObjectivesStep ? (
+                                regenicsTargets.length > 0 ? (
+                                  regenicsTargets.map(t => (
+                                    <button key={`regen-${t.id}`} className="btn" onClick={() => doUseSuperhumanRegenics(t.id)}>
+                                      restore {t.short} (2 wounds)
+                                    </button>
+                                  ))
+                                ) : (
+                                  <button className="btn" disabled>no injured hero</button>
+                                )
+                              ) : (
+                                <button className="btn" disabled>use on objectives step</button>
+                              )
+                            ) : id === "matrix" ? (
+                              matrixCanUseNow ? (
+                                <button className="btn" onClick={() => doUseRelic(id, "Reality Disruption Matrix active - manually choose each spawn sector this turn.")}>engage matrix</button>
+                              ) : (
+                                <button className="btn" disabled>use at spawn start</button>
+                              )
+                            ) : id === "phase" ? (
+                              onActivateStep ? (
+                                <button className="btn" onClick={() => doUseRelic(id, "Phase Alterator primed - next Hero attack this activation auto-damages the target (resolve on tabletop).")}>prime attack</button>
+                              ) : (
+                                <button className="btn" disabled>use on activate step</button>
+                              )
+                            ) : id === "orb" ? (
+                              onActivateStep ? (
+                                <button className="btn" onClick={() => doUseRelic(id, "Translocation Orb primed - move the activating Hero to any unoccupied square, then continue activation.")}>prime translocation</button>
+                              ) : (
+                                <button className="btn" disabled>use on activate step</button>
+                              )
+                            ) : (
+                              <button className="btn" onClick={() => doUseRelic(id)}>expend relic</button>
+                            )}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </article>
+            )}
+
+            {showSideRail && step !== "objectives" && (
+              <article className="panel cardBlock">
+                <p className="lbl">Hostile doctrine · {game.phase}</p>
+                <p className="smallText dim">{behaviourText(game)}</p>
+              </article>
+            )}
           </aside>
         </div>
 
         <footer className="bottomBar">
           <button className="btn" onClick={prevStep} disabled={game.step === 0}>◂ back</button>
-          <button className="btnKey" onClick={doAdvanceStep} disabled={spawnPending || game.relicPending}>
-            {game.step === stepList.length - 1 ? `END TURN ${game.turn}` : `NEXT: ${stepLabel(stepList[game.step + 1], game.phase).toUpperCase()} ▸`}
+          <button className="btnKey" onClick={assaultDeckCleansed ? doBeginDefence : doAdvanceStep} disabled={spawnPending || game.relicPending}>
+            {assaultDeckCleansed
+              ? "++ BEGIN DEFENCE ++"
+              : game.step === stepList.length - 1
+                ? `END TURN ${game.turn}`
+                : `NEXT: ${stepLabel(stepList[game.step + 1], game.phase).toUpperCase()} ▸`}
           </button>
-          <button className="btn abortBtn" onClick={abortMission}>abort mission</button>
         </footer>
 
         {game.relicPending && (
           <div className="overlay">
-            <div className="panel overlayCard">
+            <div className="panel overlayCard relicRecoveryOverlay">
               <p className="lbl">DEFENCE SETUP · STEP 5</p>
               <p className="relicRecoveryTitle">RELIC RECOVERY</p>
               <p className="smallText dim">Select {game.relicKeep} relic{game.relicKeep === 1 ? "" : "s"} to keep. The others are discarded.</p>

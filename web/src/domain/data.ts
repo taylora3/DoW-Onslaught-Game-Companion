@@ -68,6 +68,20 @@ export const DECKS = {
       [["loota", 2]], [["loota", 2]], [["gnob", 1], ["loota", 1]],
     ],
   },
+  delta: {
+    major: [
+      [["boy", 2], ["gretchin", 2]], [["boy", 2], ["gretchin", 2]],
+      [["boy", 1], ["gretchin", 3]], [["boy", 1], ["gretchin", 3]],
+      [["nob", 1], ["boy", 2]], [["nob", 1], ["boy", 2]],
+      [["nob", 1], ["boy", 1], ["gretchin", 3]], [["nob", 1], ["boy", 1], ["gretchin", 3]],
+    ],
+    minor: [
+      [["nob", 1], ["boy", 1]], [["nob", 1], ["boy", 1]],
+      [["boy", 1], ["gretchin", 1]], [["boy", 1], ["gretchin", 1]],
+      [["nob", 1], ["gretchin", 1]], [["nob", 1], ["gretchin", 1]],
+      [["nob", 1], ["gretchin", 2]], [["nob", 1], ["gretchin", 2]],
+    ],
+  },
 } as const;
 
 export type WarbandKey = keyof typeof DECKS;
@@ -83,6 +97,33 @@ export const ENEMIES: Record<string, EnemyData> = {
   gnob: { name: "Nob", init: 5, supply: 8, warband: "gamma" },
   loota: { name: "Loota", init: 3, supply: 9, warband: "gamma" },
 };
+
+const WARBAND_SUPPLY_OVERRIDES: Partial<Record<WarbandKey, Partial<Record<string, number>>>> = {
+  delta: {
+    boy: 20,
+    gretchin: 10,
+    nob: 4,
+  },
+};
+
+export function getEnemySupplyForWarband(type: string, warband: WarbandKey): number {
+  const enemy = ENEMIES[type];
+  if (!enemy) {
+    return 0;
+  }
+  return WARBAND_SUPPLY_OVERRIDES[warband]?.[type] ?? enemy.supply;
+}
+
+export function getWarbandEnemyTypes(warband: WarbandKey): string[] {
+  const types = new Set<string>();
+  const deck = DECKS[warband];
+  [...deck.major, ...deck.minor].forEach(card => {
+    card.forEach(([type]) => {
+      types.add(type);
+    });
+  });
+  return [...types];
+}
 
 export const BOSSES = [
   { id: "warboss", name: "Warboss", init: 3, wounds: 8 },

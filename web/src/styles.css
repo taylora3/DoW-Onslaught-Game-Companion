@@ -48,7 +48,7 @@ body::-webkit-scrollbar,
 
 .crt {
   min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 0%, #0d2109 0%, #050b04 70%);
+  background: radial-gradient(ellipse at 50% 0%, #0b1b08 0%, #050b04 74%);
   color: var(--grn);
   position: relative;
   padding-bottom: 96px;
@@ -60,7 +60,7 @@ body::-webkit-scrollbar,
   inset: 0;
   pointer-events: none;
   z-index: 50;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.24) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 5px);
   mix-blend-mode: multiply;
 }
 
@@ -70,7 +70,7 @@ body::-webkit-scrollbar,
   inset: 0;
   pointer-events: none;
   z-index: 51;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.34) 100%);
 }
 
 .shell {
@@ -82,6 +82,10 @@ body::-webkit-scrollbar,
 .setupShell {
   max-width: 960px;
   padding-top: 28px;
+}
+
+.setupCrt {
+  padding-bottom: 86px;
 }
 
 .missionShell {
@@ -328,6 +332,7 @@ select {
 
 .btnGrid2,
 .btnGrid3,
+.btnGridDifficulty,
 .setupGrid,
 .objectiveGrid {
   display: grid;
@@ -342,6 +347,10 @@ select {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.btnGridDifficulty {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .setupGrid {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -351,6 +360,104 @@ select {
   flex-direction: column;
   gap: 8px;
   margin-top: 8px;
+}
+
+.difficultyRow {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setupStrikeCard {
+  grid-column: 1 / -1;
+}
+
+.heroPickGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.heroPickOpt span {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.heroPickOpt {
+  padding: 10px 12px;
+  position: relative;
+  padding-right: 78px;
+}
+
+.heroPickOpt strong {
+  font-size: 18px;
+  letter-spacing: 0.07em;
+  line-height: 1.05;
+}
+
+.heroPickOpt .heroMeta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--grn);
+  opacity: 0.9;
+}
+
+.heroPickOpt .heroRole {
+  color: inherit;
+}
+
+.heroPickOpt .heroInitBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 1px solid var(--grn-mid);
+  background: rgba(20, 50, 16, 0.45);
+  color: var(--grn);
+  padding: 1px 7px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heroPickOpt .heroCoreStats {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--grn-deep);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  color: var(--grn);
+}
+
+.heroPickOpt .heroAuxStats {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--amb);
+}
+
+.heroPickOpt .heroSpecial {
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--grn-mid);
+  letter-spacing: 0.06em;
+}
+
+.heroPickOpt.active .heroSpecial,
+.heroPickOpt.active .heroMeta,
+.heroPickOpt.active .heroCoreStats {
+  color: #062e1e;
+}
+
+.heroPickOpt.active .heroInitBadge {
+  border-color: #0d4f35;
+  background: rgba(6, 46, 30, 0.2);
+  color: #062e1e;
+}
+
+.heroPickOpt.active .heroAuxStats {
+  color: #113e2f;
 }
 
 .missionTop {
@@ -485,8 +592,6 @@ select {
 
 /* Readability carve-out: keep CRT globally, but reduce it on large Action Card buttons. */
 .heroCard .opt {
-  position: relative;
-  z-index: 52;
   background: rgba(16, 42, 12, 0.88);
   border-color: rgba(95, 191, 71, 0.75);
 }
@@ -504,6 +609,13 @@ select {
 
 .heroCard .opt.active span {
   color: #0a3a2a;
+}
+
+.activateWoundPanel {
+  display: none;
+  margin-top: 8px;
+  border-top: 1px solid var(--grn-deep);
+  padding-top: 8px;
 }
 
 .waveList,
@@ -648,6 +760,10 @@ select {
   border-top: 1px solid var(--grn-dim);
 }
 
+.setupBottomBar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -690,12 +806,165 @@ select {
   opacity: 0.6;
 }
 
+@media (max-width: 760px) {
+  .shell {
+    padding: 10px;
+  }
+
+  .crt {
+    /* Fixed footer becomes multi-row on mobile; reserve extra scroll space. */
+    padding-bottom: 176px;
+  }
+
+  .missionTop {
+    padding: 8px 10px;
+  }
+
+  .missionTopInner {
+    padding: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .topLeft {
+    width: 100%;
+  }
+
+  .readouts {
+    margin-left: 0;
+    width: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .sigilBadge {
+    margin-left: 0;
+    width: 38px;
+    height: 38px;
+  }
+
+  .readout {
+    min-width: 48px;
+    padding: 5px 7px;
+  }
+
+  .readout p {
+    font-size: 16px;
+  }
+
+  .readout span {
+    font-size: 7px;
+  }
+
+  .stepTitle {
+    font-size: 18px;
+    letter-spacing: 0.14em;
+  }
+
+  .btnGrid3,
+  .btnGrid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btnGridDifficulty {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overlay {
+    align-items: flex-start;
+    padding: 8px;
+  }
+
+  .relicRecoveryOverlay {
+    width: 100%;
+    max-height: 95vh;
+    padding: 10px;
+  }
+
+  .relicRecoveryTitle {
+    font-size: 18px;
+    line-height: 1.05;
+    letter-spacing: 0.1em;
+  }
+
+  .relicRecoveryOverlay .lbl {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+
+  .relicRecoveryGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .relicPickCard {
+    padding: 10px;
+  }
+
+  .relicPickCard strong {
+    margin-top: 4px;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+  }
+
+  .relicPickCard .smallText {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.32;
+  }
+
+  .relicPickAction {
+    margin-top: 8px;
+  }
+
+  .relicRecoveryOverlay .relicConfirmBtn {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .activateWoundPanel {
+    display: block;
+  }
+
+  .strikeSquadPanel {
+    display: none;
+  }
+
+  .crt.step-activate .voxLogPanel,
+  .crt.step-activate .hostilesDeckPanel {
+    display: none;
+  }
+
+  .bottomBar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .bottomBar .btn,
+    .bottomBar .btnKey {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+    .abortHeaderBtn {
+      margin-left: 0;
+    }
+}
+
 @media (min-width: 960px) {
   .missionShell {
     grid-template-columns: minmax(0, 1fr) 320px;
   }
 
   .setupGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heroPickGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -774,7 +1043,9 @@ select {
 }
 
 .actRow.acted {
-  opacity: 0.58;
+  opacity: 0.8;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .actRow.actHeroRow {
@@ -904,6 +1175,35 @@ select {
   white-space: pre-line;
 }
 
+.actedSummary {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.actedSummary .pips {
+  flex: 1 1 auto;
+  min-width: 120px;
+  margin-top: 0;
+}
+
+.actedActions .btn {
+  padding: 5px 8px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.actedTag {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--amb);
+  border: 1px solid var(--grn-deep);
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
 .actMarkBtn {
   padding: 3px 8px;
   font-size: 10px;
@@ -926,7 +1226,6 @@ select {
 }
 
 .abortBtn {
-  justify-self: end;
   padding: 5px 8px;
   font-size: 10px;
   letter-spacing: 0.1em;
@@ -940,6 +1239,11 @@ select {
   border-color: rgba(255, 95, 74, 0.85);
   color: var(--red);
   opacity: 1;
+}
+
+.abortHeaderBtn {
+  margin-left: 8px;
+  white-space: nowrap;
 }
 
 .behaviourLine {
@@ -1079,6 +1383,7 @@ select {
 
 .relicTrayCard .rowActions {
   margin-top: 8px;
+  flex-wrap: wrap;
 }
 
 .relicRecoveryTitle {
