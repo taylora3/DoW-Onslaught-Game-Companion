@@ -1,4 +1,5 @@
 :root {
+  /* Cogitator theme (default) */
   --grn: #8dff6a;
   --grn-mid: #5fbf47;
   --grn-dim: #2f6b28;
@@ -7,6 +8,38 @@
   --red: #ff5f4a;
   --bg: #050b04;
   --panel: #0a1a08;
+
+  /* Structural theme tokens */
+  --font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --panel-border-style: 1px solid var(--grn-dim);
+  --panel-bg: linear-gradient(180deg, rgba(20, 50, 16, 0.55), rgba(6, 16, 5, 0.55));
+  --crt-bg: radial-gradient(ellipse at 50% 0%, #0b1b08 0%, #050b04 74%);
+  --glow-opacity: 0.55;
+  --btn-active-fg: #04120a;
+  --bottom-bar-bg: #050b04;
+}
+
+[data-theme="bitmap"] {
+  /* Bitmap Brothers / Speedball 2 — cold rolled steel, hazard orange, chrome bezels */
+  /* Color ramp: void → hull → steel → chrome, plus hazard amber + electric cyan + bio green */
+  --grn: #5fd07a;          /* bio green — active / selected / success states */
+  --grn-mid: #7ecef0;      /* electric cyan — labels, secondary text, readout tags */
+  --grn-dim: #4b5c70;      /* rivet — borders, dim elements */
+  --grn-deep: rgba(75,92,112,0.28);
+  --amb: #ff5c1c;          /* hot orange — enemy / warning */
+  --red: #b3312c;          /* blood red */
+  --bg: #05070a;           /* void */
+  --panel: #10161d;        /* hull */
+
+  /* Two-font system: display for large titles/numbers, data for body/labels/small numerics */
+  --font-family: Haettenschweiler, "Arial Narrow", Impact, Arial, sans-serif;
+  --font-data: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --panel-border-style: 2px solid #05070a;
+  --panel-bg: linear-gradient(180deg, #33414f 0%, #212b36 45%, #1a222b 100%);
+  --crt-bg: #080c12;
+  --glow-opacity: 0;
+  --btn-active-fg: #05070a;
+  --bottom-bar-bg: #10161d;
 }
 
 * {
@@ -23,7 +56,7 @@ body,
 body {
   background: var(--bg);
   color: var(--grn);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  font-family: var(--font-family);
   overflow-x: hidden;
 }
 
@@ -48,12 +81,13 @@ body::-webkit-scrollbar,
 
 .crt {
   min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 0%, #0b1b08 0%, #050b04 74%);
+  background: var(--crt-bg);
   color: var(--grn);
   position: relative;
   padding-bottom: 96px;
 }
 
+/* Scanlines — hidden in bitmap theme via opacity:0 */
 .crt::before {
   content: "";
   position: fixed;
@@ -62,8 +96,23 @@ body::-webkit-scrollbar,
   z-index: 50;
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 5px);
   mix-blend-mode: multiply;
+  opacity: 1;
+  transition: opacity 0.2s;
 }
 
+[data-theme="bitmap"] .crt::before {
+  opacity: 0;
+}
+
+/* Bitmap page texture: subtle dot grid gives the void a surface to anchor panels against */
+[data-theme="bitmap"] .crt {
+  background-image:
+    radial-gradient(circle, rgba(75,92,112,0.18) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-color: var(--crt-bg);
+}
+
+/* Vignette — hidden in bitmap theme */
 .crt::after {
   content: "";
   position: fixed;
@@ -71,6 +120,12 @@ body::-webkit-scrollbar,
   pointer-events: none;
   z-index: 51;
   background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.34) 100%);
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+[data-theme="bitmap"] .crt::after {
+  opacity: 0;
 }
 
 .shell {
@@ -102,11 +157,12 @@ body::-webkit-scrollbar,
 }
 
 .panel {
-  border: 1px solid var(--grn-dim);
-  background: linear-gradient(180deg, rgba(20, 50, 16, 0.55), rgba(6, 16, 5, 0.55));
+  border: var(--panel-border-style);
+  background: var(--panel-bg);
   position: relative;
 }
 
+/* Corner brackets — Cogitator only */
 .panel::before,
 .panel::after {
   content: "";
@@ -114,6 +170,12 @@ body::-webkit-scrollbar,
   width: 7px;
   height: 7px;
   border: 1px solid var(--grn-mid);
+  transition: opacity 0.2s;
+}
+
+[data-theme="bitmap"] .panel::before,
+[data-theme="bitmap"] .panel::after {
+  opacity: 0;
 }
 
 .panel::before {
@@ -128,6 +190,11 @@ body::-webkit-scrollbar,
   right: -1px;
   border-left: 0;
   border-top: 0;
+}
+
+/* Bitmap theme: beveled inset highlight line on panels */
+[data-theme="bitmap"] .panel {
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.15), inset -2px -2px 0 rgba(0,0,0,0.5);
 }
 
 .cardBlock {
@@ -145,7 +212,12 @@ body::-webkit-scrollbar,
 .titleGlow {
   margin: 6px 0;
   letter-spacing: 0.25em;
-  text-shadow: 0 0 4px rgba(141, 255, 106, 0.55), 0 0 12px rgba(141, 255, 106, 0.2);
+  text-shadow: 0 0 4px rgba(141, 255, 106, var(--glow-opacity)), 0 0 12px rgba(141, 255, 106, 0.2);
+}
+
+[data-theme="bitmap"] .titleGlow {
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.6);
+  letter-spacing: 0.18em;
 }
 
 .titleBlock {
@@ -221,17 +293,6 @@ select {
   opacity: 0.35;
 }
 
-:root {
-  --grn: #8dff6a;
-  --grn-mid: #5fbf47;
-  --grn-dim: #2f6b28;
-  --grn-deep: #16331240;
-  --amb: #ffc04d;
-  --red: #ff5f4a;
-  --bg: #050b04;
-  --panel: #0a1a08;
-}
-
 .btnKey {
   background: var(--grn);
   color: #04120a;
@@ -285,7 +346,7 @@ select {
 }
 .glowNum {
   color: var(--grn);
-  text-shadow: 0 0 4px rgba(141, 255, 106, 0.55), 0 0 12px rgba(141, 255, 106, 0.2);
+  text-shadow: 0 0 4px rgba(141, 255, 106, var(--glow-opacity)), 0 0 12px rgba(141, 255, 106, 0.2);
 }
 .carryNote {
   margin-top: 16px;
@@ -345,6 +406,15 @@ select {
 
 .btnGrid3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Hick's law: once a card is chosen, dim the unchosen options to reduce decision noise */
+.btnGrid3:has(.opt.active) .opt:not(.active) {
+  opacity: 0.42;
+  transition: opacity 0.15s;
+}
+.btnGrid3:has(.opt.active) .opt:not(.active):hover {
+  opacity: 1;
 }
 
 .btnGridDifficulty {
@@ -590,6 +660,17 @@ select {
   padding: 9px;
 }
 
+/* Proximity: modifier cards get a left-accent so they read as a separate category from wave groups */
+.waveMod {
+  border-left: 3px solid var(--amb);
+}
+
+/* When a waveGroup immediately follows a waveMod, add extra gap to mark the category boundary */
+.waveMod + .waveGroup {
+  margin-top: 6px;
+  border-top: 2px solid var(--grn-dim);
+}
+
 /* Readability carve-out: keep CRT globally, but reduce it on large Action Card buttons. */
 .heroCard .opt {
   background: rgba(16, 42, 12, 0.88);
@@ -756,12 +837,13 @@ select {
   gap: 8px;
   grid-template-columns: auto minmax(0, 1fr) auto;
   padding: 8px;
-  background: #050b04;
+  background: var(--bottom-bar-bg);
   border-top: 1px solid var(--grn-dim);
 }
 
 .setupBottomBar {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
 }
 
 .overlay {
@@ -1159,19 +1241,25 @@ select {
   white-space: pre-line;
 }
 
-.abilityLine {
-  margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--grn);
-  white-space: pre-line;
-}
-
+/* Visible rule between stat block and action text — creates Miller chunking */
 .actionCardLine {
-  margin: 5px 0 0;
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--grn-deep);
   font-size: 11px;
   line-height: 1.4;
   color: var(--amb);
+  white-space: pre-line;
+}
+
+/* Ability text further separated — passive info tier below action */
+.abilityLine {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--grn-deep);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--grn);
   white-space: pre-line;
 }
 
@@ -1212,12 +1300,18 @@ select {
   color: var(--grn-mid);
 }
 
+/* ACTED state — dimmed outline, not filled */
+.actMarkBtn.acted {
+  opacity: 0.55;
+}
+
 .terminateBtn {
   margin-top: 8px;
   font-size: 10px;
   letter-spacing: 0.1em;
   border-color: rgba(255, 95, 74, 0.45);
   color: rgba(255, 152, 136, 0.95);
+  min-height: 32px;
 }
 
 .terminateBtn:hover {
@@ -1324,6 +1418,12 @@ select {
   margin-top: 6px;
 }
 
+/* Fitts: ensure +1 / terminate are same height so mis-taps are reduced */
+.rosterRow .rowActions .btn {
+  min-height: 32px;
+  min-width: 44px;
+}
+
 /* Objective tests */
 .objTests {
   margin: 8px 0 4px;
@@ -1391,7 +1491,7 @@ select {
   font-size: 30px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  text-shadow: 0 0 4px rgba(141, 255, 106, 0.55), 0 0 12px rgba(141, 255, 106, 0.2);
+  text-shadow: 0 0 4px rgba(141, 255, 106, var(--glow-opacity)), 0 0 12px rgba(141, 255, 106, 0.2);
 }
 
 .relicRecoveryGrid {
@@ -1504,4 +1604,631 @@ select {
 .deploymentClear {
   width: 100%;
   margin-top: 8px;
+}
+
+/* Theme toggle button — shared across both themes */
+.themeToggle {
+  border: 1px solid var(--grn-dim);
+  background: transparent;
+  color: var(--grn-mid);
+  font-family: var(--font-family);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.themeToggle:hover {
+  border-color: var(--grn);
+  color: var(--grn);
+}
+
+/* =====================================================
+   Bitmap Brothers theme — Dan Malone / Speedball 2 aesthetic
+   Cold rolled steel bezels, rivet corners, hazard orange, chrome labels.
+   ===================================================== */
+
+/* Base body scanline texture */
+[data-theme="bitmap"] body {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.014) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+/* Bezel: raised chrome panel — the core Bitmap Brothers widget */
+[data-theme="bitmap"] .panel {
+  background: linear-gradient(180deg, #33414f 0%, #212b36 45%, #1a222b 100%);
+  border: 2px solid #0d1520;
+  /* Outer bevel: light top-left anchors against void; dark bottom-right sinks into page */
+  box-shadow:
+    -1px -1px 0 #4b6070,
+    1px 1px 0 #020406,
+    inset 2px 2px 0 #8ea4ba,
+    inset -2px -2px 0 #0b1015;
+  position: relative;
+}
+
+/* Rivet dots in the four corners of every panel */
+[data-theme="bitmap"] .panel::before,
+[data-theme="bitmap"] .panel::after {
+  content: "";
+  position: absolute;
+  width: auto;
+  height: auto;
+  border: none;
+  opacity: 1;
+}
+
+[data-theme="bitmap"] .panel::before {
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 3px 3px, #8ea4ba 0 1.2px, transparent 1.4px),
+    radial-gradient(circle at calc(100% - 3px) 3px, #8ea4ba 0 1.2px, transparent 1.4px),
+    radial-gradient(circle at 3px calc(100% - 3px), #8ea4ba 0 1.2px, transparent 1.4px),
+    radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), #8ea4ba 0 1.2px, transparent 1.4px);
+  border-right: none;
+  border-bottom: none;
+}
+
+[data-theme="bitmap"] .panel::after {
+  display: none;
+}
+
+/* Inset panel content area — dark recessed well */
+[data-theme="bitmap"] .cardBlock {
+  background: #131c25;
+  border: 2px solid #0a1018;
+  box-shadow: inset 2px 2px 0 #080e14, inset -2px -2px 0 #3d4c5c;
+  margin: 6px;
+}
+
+/* Section heading — cyan for warm/cool contrast with amber values */
+[data-theme="bitmap"] .lbl {
+  color: #7ecef0;
+  font-family: var(--font-data);
+  letter-spacing: 0.12em;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* Primary text: near-white, hard drop shadow */
+[data-theme="bitmap"] h1,
+[data-theme="bitmap"] .titleGlow {
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #05070a, 4px 4px 0 #1b2530;
+  letter-spacing: 0.06em;
+  font-family: var(--font-family);
+}
+
+/* Strong/name text — white so it reads instantly */
+[data-theme="bitmap"] .strong,
+[data-theme="bitmap"] strong {
+  color: #ffffff;
+}
+
+/* General body copy — data font so small text stays readable */
+[data-theme="bitmap"] body,
+[data-theme="bitmap"] .smallText,
+[data-theme="bitmap"] .dim {
+  color: #c8d8e8;
+  font-family: var(--font-data);
+}
+
+/* Dim secondary text */
+[data-theme="bitmap"] .dim {
+  color: #9db1c4;
+}
+
+/* Step title above the content area — chrome white for hierarchy above body */
+[data-theme="bitmap"] .stepTitle {
+  color: #dfe9f2;
+  font-family: var(--font-family);
+  letter-spacing: 0.16em;
+  text-shadow: 2px 2px 0 #05070a;
+}
+
+/* Hazard stripe — used as panel accent bar */
+[data-theme="bitmap"] .panel > .hazbar,
+[data-theme="bitmap"] .hazbar {
+  height: 7px;
+  background: repeating-linear-gradient(
+    45deg,
+    #f2a007 0 8px,
+    #1a1206 8px 16px
+  );
+  border-top: 2px solid #05070a;
+  border-bottom: 2px solid #05070a;
+}
+
+/* Buttons: raised chrome bevel */
+[data-theme="bitmap"] .btn,
+[data-theme="bitmap"] .btnKey,
+[data-theme="bitmap"] .opt,
+[data-theme="bitmap"] select,
+[data-theme="bitmap"] .stepBtn,
+[data-theme="bitmap"] .vaultBtn,
+[data-theme="bitmap"] .deploymentSquare,
+[data-theme="bitmap"] .themeToggle {
+  background: linear-gradient(180deg, #3a4956, #232e39);
+  border: 2px solid #05070a;
+  box-shadow: inset 2px 2px 0 #7b91a6, inset -2px -2px 0 #0b1015;
+  color: #dfe9f2;
+  font-family: var(--font-data);
+  letter-spacing: 0.04em;
+  border-radius: 0;
+}
+
+[data-theme="bitmap"] .btn:active:not(:disabled),
+[data-theme="bitmap"] .opt:active:not(:disabled),
+[data-theme="bitmap"] .stepBtn:active {
+  box-shadow: inset -2px -2px 0 #7b91a6, inset 2px 2px 0 #0b1015;
+}
+
+/* Active / selected state: green — "yes, this is chosen" */
+[data-theme="bitmap"] .opt.active,
+[data-theme="bitmap"] .stepBtn.active {
+  background: linear-gradient(180deg, #5fd07a, #3a9e5a);
+  color: #030d05;
+  box-shadow: inset -2px -2px 0 #a8f0be, inset 2px 2px 0 #1a5c2a;
+  border-color: #05070a;
+}
+
+/* Primary CTA button: hot orange — display font OK here since it's always large */
+[data-theme="bitmap"] .btnKey {
+  background: linear-gradient(180deg, #ff8b2e, #c94a06);
+  color: #180a00;
+  box-shadow: inset 2px 2px 0 #ffd39a, inset -2px -2px 0 #6b2600;
+  font-family: var(--font-family);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-color: #05070a;
+}
+
+[data-theme="bitmap"] .btnKey:active {
+  box-shadow: inset -2px -2px 0 #ffd39a, inset 2px 2px 0 #6b2600;
+}
+
+/* Hover states */
+[data-theme="bitmap"] .btn:hover:not(:disabled),
+[data-theme="bitmap"] .opt:hover:not(:disabled),
+[data-theme="bitmap"] .themeToggle:hover {
+  background: linear-gradient(180deg, #41525f, #26333f);
+  border-color: #05070a;
+  color: #dfe9f2;
+}
+
+[data-theme="bitmap"] .opt.active:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5fd07a, #3a9e5a);
+  color: #030d05;
+}
+
+/* opt span label text — cyan for contrast against ambient chrome */
+[data-theme="bitmap"] .opt span {
+  color: #7ecef0;
+  font-family: var(--font-data);
+}
+
+[data-theme="bitmap"] .opt.active span {
+  color: #0d2a15;
+}
+
+/* Readout chips: inset dark display */
+[data-theme="bitmap"] .readout {
+  background: #131c25;
+  border: 2px solid #0a1018;
+  box-shadow: inset 2px 2px 0 #080e14, inset -2px -2px 0 #3d4c5c;
+  color: #dfe9f2;
+}
+
+[data-theme="bitmap"] .readout.amb {
+  background: #ff5c1c;
+  color: #180a00;
+  border-color: #05070a;
+  box-shadow: inset 2px 2px 0 #ffd39a, inset -2px -2px 0 #6b2600;
+}
+
+[data-theme="bitmap"] .readout.red {
+  background: #b3312c;
+  color: #fff0ee;
+  border-color: #05070a;
+}
+
+/* Mission top bar: steel gradient */
+[data-theme="bitmap"] .missionTop {
+  background: linear-gradient(180deg, #1a222b 0%, #10161d 78%, transparent);
+  border-bottom: 2px solid #05070a;
+}
+
+/* Sigil badge */
+[data-theme="bitmap"] .sigilBadge {
+  border: 2px solid #05070a;
+  background: #0a0f14;
+  box-shadow: inset 2px 2px 0 #04070a, inset -2px -2px 0 #3d4c5c;
+}
+
+/* Step strip tabs */
+[data-theme="bitmap"] .stepBtn {
+  background: linear-gradient(180deg, #3a4956, #232e39);
+  color: #7ecef0;
+  font-family: var(--font-data);
+  letter-spacing: 0.04em;
+}
+
+[data-theme="bitmap"] .stepBtn.active {
+  background: linear-gradient(180deg, #5fd07a, #3a9e5a);
+  color: #030d05;
+  font-weight: 700;
+  border-color: #05070a;
+  box-shadow: inset 2px 2px 0 #a8f0be, inset -2px -2px 0 #1a5c2a;
+}
+
+[data-theme="bitmap"] .stepBtn.done {
+  color: #4b5c70;
+  background: linear-gradient(180deg, #1e2830, #141d26);
+}
+
+/* Bottom bar */
+[data-theme="bitmap"] .bottomBar {
+  border-top: 2px solid #05070a;
+  box-shadow: 0 -2px 0 #3d4c5c;
+}
+
+/* Overlay card */
+[data-theme="bitmap"] .overlayCard {
+  background: linear-gradient(180deg, #33414f 0%, #212b36 100%);
+  border: 2px solid #0d1520;
+  box-shadow:
+    -1px -1px 0 #4b6070,
+    1px 1px 0 #020406,
+    inset 2px 2px 0 #8ea4ba,
+    inset -2px -2px 0 #0b1015;
+}
+
+/* Outcome banner */
+[data-theme="bitmap"] .outcomeBanner.win {
+  background: #5fd07a;
+  color: #05070a;
+}
+
+[data-theme="bitmap"] .outcomeBanner.fail {
+  background: #b3312c;
+  color: #fff0ee;
+}
+
+/* Row items: hero/enemy rows — darker than panel surface but not void */
+[data-theme="bitmap"] .waveGroup,
+[data-theme="bitmap"] .waveMod,
+[data-theme="bitmap"] .heroCard,
+[data-theme="bitmap"] .actRow,
+[data-theme="bitmap"] .objectiveCell,
+[data-theme="bitmap"] .heroSideRow,
+[data-theme="bitmap"] .enemyRow {
+  background: #131c25;
+  border: 1px solid #4b5c70;
+  box-shadow: inset 1px 1px 0 #080e14, inset -1px -1px 0 #2b3742;
+}
+
+/* Action card buttons inside hero rows */
+[data-theme="bitmap"] .heroCard .opt {
+  background: linear-gradient(180deg, #2e3e4d, #1c2830);
+  border-color: #4b5c70;
+  color: #dfe9f2;
+  box-shadow: inset 1px 1px 0 #4b6070, inset -1px -1px 0 #0a1018;
+}
+
+[data-theme="bitmap"] .heroCard .opt span {
+  color: #9db1c4;
+}
+
+[data-theme="bitmap"] .heroCard .opt.active {
+  background: linear-gradient(180deg, #5fd07a, #3a9e5a);
+  color: #030d05;
+  border-color: #05070a;
+  box-shadow: inset 2px 2px 0 #a8f0be, inset -2px -2px 0 #1a5c2a;
+}
+
+[data-theme="bitmap"] .heroCard .opt.active span {
+  color: #0d2a15;
+}
+
+/* Active hero row highlight */
+[data-theme="bitmap"] .actRow.actHeroRow {
+  border-color: #9db1c4;
+  box-shadow: inset 0 0 0 1px rgba(157,177,196,0.15);
+  background: linear-gradient(180deg, #1c2530 0%, #111820 100%);
+}
+
+[data-theme="bitmap"] .actRow.actHeroRow.heroInjured {
+  border-color: #b3312c;
+  background: linear-gradient(180deg, #2a1210 0%, #180b0a 100%);
+}
+
+[data-theme="bitmap"] .actRow.actEnemyRow {
+  border-color: #ff5c1c;
+  background: linear-gradient(180deg, #2a1a10 0%, #180f0a 100%);
+}
+
+[data-theme="bitmap"] .actRow.bossActRow {
+  border-color: #b3312c;
+  background: linear-gradient(180deg, #2a1210 0%, #180b0a 100%);
+}
+
+/* Stat lines — monospace so numbers sit clean and scan immediately */
+[data-theme="bitmap"] .statLine {
+  color: #ffffff;
+  font-family: var(--font-data);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="bitmap"] .abilityLine {
+  color: #c8d8e8;
+  font-family: var(--font-data);
+}
+
+[data-theme="bitmap"] .actionCardLine {
+  color: #f2a007;
+  font-family: var(--font-data);
+}
+
+[data-theme="bitmap"] .behaviourLine {
+  color: #7ecef0;
+  font-family: var(--font-data);
+}
+
+/* Name badges inside rows */
+[data-theme="bitmap"] .nameWithIcon {
+  color: #ffffff;
+  font-family: var(--font-family);
+  letter-spacing: 0.1em;
+}
+
+/* Initiative badge — amber number, monospace so digit sits clean */
+[data-theme="bitmap"] .initNum {
+  color: #f2a007;
+  border-color: #4b5c70;
+  background: #0a0f14;
+  font-family: var(--font-data);
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #05070a;
+}
+
+/* Acted tag */
+[data-theme="bitmap"] .actedTag {
+  color: #9db1c4;
+  border-color: #4b5c70;
+}
+
+/* Side panel hero name */
+[data-theme="bitmap"] .heroSideHead {
+  color: #ffffff;
+  font-family: var(--font-family);
+  letter-spacing: 0.1em;
+}
+
+/* Wound/supply bar colours */
+[data-theme="bitmap"] .pip.grn {
+  background: #5fd07a;
+  border-color: #3a9e5a;
+}
+
+[data-theme="bitmap"] .pip.amb {
+  background: #ff5c1c;
+  border-color: #c94a06;
+}
+
+[data-theme="bitmap"] .pip.red {
+  background: #b3312c;
+  border-color: #8a1e1a;
+}
+
+/* Mission top readouts — primary value text: big, bold, hard shadow */
+[data-theme="bitmap"] .readout p {
+  color: #f2a007;
+  font-family: var(--font-family);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 2px 2px 0 #05070a, 4px 4px 0 #1a0c00;
+  letter-spacing: 0.05em;
+}
+
+/* Label below the number: cyan for warm/cool contrast */
+[data-theme="bitmap"] .readout span {
+  color: #7ecef0;
+  font-family: var(--font-data);
+  font-size: 0.6em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme="bitmap"] .readout.amb p,
+[data-theme="bitmap"] .readout.red p {
+  color: #ffffff;
+}
+
+[data-theme="bitmap"] .readout.amb span,
+[data-theme="bitmap"] .readout.red span {
+  color: rgba(255,255,255,0.7);
+}
+
+/* Top title bar */
+[data-theme="bitmap"] .topTitle {
+  color: #ffffff;
+  font-family: var(--font-family);
+  letter-spacing: 0.12em;
+}
+
+/* Vault buttons */
+[data-theme="bitmap"] .vaultBtn {
+  border-color: #05070a;
+  color: #dfe9f2;
+}
+
+[data-theme="bitmap"] .vaultBtn.active {
+  background: linear-gradient(180deg, #5fd07a, #3a9e5a);
+  color: #030d05;
+  border-color: #05070a;
+  box-shadow: inset -2px -2px 0 #a8f0be, inset 2px 2px 0 #1a5c2a;
+}
+
+[data-theme="bitmap"] .vaultBtn.idle {
+  background: linear-gradient(180deg, #ff8b2e, #c94a06);
+  color: #180a00;
+  border-color: #05070a;
+}
+
+/* Pip bars */
+[data-theme="bitmap"] .pip {
+  border-color: #4b5c70;
+  background: #0a0f14;
+}
+
+[data-theme="bitmap"] .pip.grn {
+  background: #5fd07a;
+  border-color: #3a9e5a;
+}
+
+/* Big number display */
+[data-theme="bitmap"] .bigNum {
+  color: #dfe9f2;
+  font-family: var(--font-family);
+  text-shadow: 2px 2px 0 #05070a;
+}
+
+[data-theme="bitmap"] .glowNum {
+  color: #f2a007;
+  font-family: var(--font-family);
+  text-shadow: 2px 2px 0 #05070a, 4px 4px 0 #1a0800;
+}
+
+/* Tally rows — monospace so numbers align and sit clean */
+[data-theme="bitmap"] .tallyRow {
+  color: #c8d8e8;
+  font-family: var(--font-data);
+}
+
+/* Badge amber */
+[data-theme="bitmap"] .badgeAmb {
+  background: #ff5c1c;
+  color: #180a00;
+}
+
+/* Injury / boss badges */
+[data-theme="bitmap"] .injuryBadge,
+[data-theme="bitmap"] .bossBadge {
+  background: #b3312c;
+  border-color: #b3312c;
+}
+
+/* Relic / pick cards */
+[data-theme="bitmap"] .relicPickCard {
+  background: #10161d;
+  border: 2px solid #4b5c70;
+  color: #dfe9f2;
+  box-shadow: inset 1px 1px 0 #04070a, inset -1px -1px 0 #2b3742;
+}
+
+[data-theme="bitmap"] .relicPickCard:hover {
+  border-color: #9db1c4;
+  background: #1a222b;
+}
+
+[data-theme="bitmap"] .relicPickCard.selected {
+  background: linear-gradient(180deg, #5fd07a, #3a9e5a);
+  color: #030d05;
+  border-color: #05070a;
+  box-shadow: inset -2px -2px 0 #a8f0be, inset 2px 2px 0 #1a5c2a;
+}
+
+/* Deployment squares */
+[data-theme="bitmap"] .deploymentSquare {
+  border-color: #05070a;
+  color: #dfe9f2;
+}
+
+[data-theme="bitmap"] .deploymentSquare.active {
+  background: linear-gradient(180deg, #5fd07a, #3a9e5a);
+  border-color: #05070a;
+  color: #030d05;
+  box-shadow: inset -2px -2px 0 #a8f0be, inset 2px 2px 0 #1a5c2a;
+}
+
+/* ── Semantic button differentiation (Law of Similarity) ─────────────────
+   MARK = tracking action → recessed ghost, no fill
+   TERMINATE / ABORT = destructive → red-tinted border and text          */
+
+[data-theme="bitmap"] .actMarkBtn {
+  background: transparent;
+  border: 1px solid #4b5c70;
+  box-shadow: none;
+  color: #7ecef0;
+  font-family: var(--font-data);
+  letter-spacing: 0.08em;
+}
+
+[data-theme="bitmap"] .actMarkBtn:hover {
+  background: rgba(75, 92, 112, 0.25);
+  color: #dfe9f2;
+}
+
+[data-theme="bitmap"] .terminateBtn {
+  background: rgba(179, 49, 44, 0.15);
+  border: 1px solid rgba(179, 49, 44, 0.55);
+  box-shadow: none;
+  color: #e87070;
+  font-family: var(--font-data);
+}
+
+[data-theme="bitmap"] .terminateBtn:hover {
+  background: rgba(179, 49, 44, 0.28);
+  border-color: #b3312c;
+  color: #ffb0ae;
+}
+
+[data-theme="bitmap"] .abortBtn,
+[data-theme="bitmap"] .abortHeaderBtn {
+  background: rgba(179, 49, 44, 0.12);
+  border: 1px solid rgba(179, 49, 44, 0.45);
+  box-shadow: none;
+  color: #e87070;
+  font-family: var(--font-data);
+}
+
+[data-theme="bitmap"] .abortBtn:hover,
+[data-theme="bitmap"] .abortHeaderBtn:hover {
+  background: rgba(179, 49, 44, 0.25);
+  border-color: #b3312c;
+  color: #ffb0ae;
+}
+
+/* ── waveMod accent in bitmap theme ─────────────────────────────────────
+   Modifiers get amber-orange left border; spawn groups get steel border   */
+[data-theme="bitmap"] .waveMod {
+  border-left: 3px solid #f2a007;
+  border-top: 1px solid #05070a;
+  border-right: 1px solid #05070a;
+  border-bottom: 1px solid #05070a;
+}
+
+[data-theme="bitmap"] .waveMod + .waveGroup {
+  border-top: 2px solid #4b5c70;
+}
+
+/* ── Activate card stat line dividers in bitmap theme ───────────────────
+   Sharper contrast on the rule lines between the three text tiers         */
+[data-theme="bitmap"] .actionCardLine {
+  border-top-color: #1a2430;
+}
+
+[data-theme="bitmap"] .abilityLine {
+  border-top-color: #1a2430;
 }

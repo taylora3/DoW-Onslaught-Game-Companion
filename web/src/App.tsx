@@ -251,6 +251,16 @@ export function App() {
   const [setup, setSetup] = useState<SetupState>(DEFAULT_SETUP);
   const [game, setGame] = useState<RunnerState | null>(null);
   const [, setLog] = useState<string[]>([]);
+  const [theme, setTheme] = useState<"cogitator" | "bitmap">(() => {
+    return (localStorage.getItem("onslaught-theme") as "cogitator" | "bitmap") ?? "cogitator";
+  });
+
+  const cycleTheme = () => {
+    const next = theme === "cogitator" ? "bitmap" : "cogitator";
+    setTheme(next);
+    localStorage.setItem("onslaught-theme", next);
+    document.documentElement.setAttribute("data-theme", next);
+  };
   const hordeBest = Number(localStorage.getItem("onslaught-horde-best") || 0);
   const activeWarband = game?.warband ?? setup.warband;
 
@@ -711,6 +721,9 @@ export function App() {
             <button className="btnKey major" disabled={setup.picked.length !== 4} onClick={startMission}>
               {setup.mode === "horde" ? "++ COMMENCE HORDE ++" : "++ COMMENCE ASSAULT ++"}
             </button>
+            <button className="themeToggle" onClick={cycleTheme} title="Switch visual theme">
+              {theme === "cogitator" ? "BITMAP MODE" : "COGITATOR MODE"}
+            </button>
           </footer>
       </main>
     );
@@ -1090,7 +1103,7 @@ export function App() {
                       <div key={c.key} className={rowClass}>
                         <div className="actRowHead">
                           <span className="initNum">{String(c.init).padStart(2, "0")}</span>
-                          <button className={done ? "btn ghost actMarkBtn" : "btn ghost actMarkBtn"} onClick={() => doToggleActivated(c.key)}>
+                          <button className={done ? "btn ghost actMarkBtn acted" : "btn ghost actMarkBtn"} onClick={() => doToggleActivated(c.key)}>
                             {done ? "ACTED" : "MARK"}
                           </button>
                           {c.kind === "boss" && <span className="bossBadge">BOSS</span>}
